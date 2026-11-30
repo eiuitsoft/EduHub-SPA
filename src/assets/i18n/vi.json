@@ -157,6 +157,19 @@
       "DEVICE": "Máy",
       "STATE": "Trạng thái lệnh"
     },
+    "COMMANDS": {
+      "FILTER_DEVICE": "Máy",
+      "ALL_DEVICES": "Tất cả máy",
+      "TOTAL": "Tổng: {{count}}",
+      "COLUMN": {
+        "ID": "ID",
+        "DEVICE_NAME": "Máy",
+        "COMMAND": "Lệnh",
+        "STATUS": "Trạng thái",
+        "CREATED_AT": "Thời điểm tạo",
+        "EXECUTED_AT": "Thời điểm thực thi"
+      }
+    },
     "DETAIL": {
       "LOADING": "Đang tải thông tin máy...",
       "NO_INFO": "Chưa có thông tin chi tiết cho máy này.",

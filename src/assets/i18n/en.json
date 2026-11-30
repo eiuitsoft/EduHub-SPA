@@ -157,6 +157,19 @@
       "DEVICE": "Device",
       "STATE": "Command state"
     },
+    "COMMANDS": {
+      "FILTER_DEVICE": "Device",
+      "ALL_DEVICES": "All devices",
+      "TOTAL": "Total: {{count}}",
+      "COLUMN": {
+        "ID": "ID",
+        "DEVICE_NAME": "Device",
+        "COMMAND": "Command",
+        "STATUS": "Status",
+        "CREATED_AT": "Created at",
+        "EXECUTED_AT": "Executed at"
+      }
+    },
     "DETAIL": {
       "LOADING": "Loading device information...",
       "NO_INFO": "No detailed information is available for this device.",
