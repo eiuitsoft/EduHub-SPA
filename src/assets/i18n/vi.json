@@ -156,6 +156,39 @@
       "IP_ADDRESS": "Địa chỉ IP",
       "DEVICE": "Máy",
       "STATE": "Trạng thái lệnh"
+    },
+    "DETAIL": {
+      "LOADING": "Đang tải thông tin máy...",
+      "NO_INFO": "Chưa có thông tin chi tiết cho máy này.",
+      "NAME": "Tên máy",
+      "STATUS": "Trạng thái",
+      "LAST_SEEN": "Lần cuối hoạt động",
+      "IP_ADDRESS": "Địa chỉ IP",
+      "MAC_ADDRESS": "Địa chỉ MAC",
+      "OS_NAME": "Hệ điều hành",
+      "OS_VERSION": "Phiên bản hệ điều hành",
+      "OS_ARCH": "Kiến trúc",
+      "MANUFACTURER": "Hãng sản xuất",
+      "MODEL": "Model",
+      "SERIAL_NUMBER": "Số serial",
+      "BIOS_VERSION": "Phiên bản BIOS",
+      "ASSET_TAG": "Mã tài sản",
+      "CPU": "CPU",
+      "CPU_CORES": "Số nhân CPU",
+      "MEMORY_GB": "RAM (GB)",
+      "USER_ID": "Tài khoản người dùng",
+      "WORKGROUP": "Nhóm làm việc",
+      "DOMAIN": "Miền",
+      "LAST_INVENTORY": "Lần kiểm kê gần nhất",
+      "AGENT_VERSION": "Phiên bản agent",
+      "SEARCH_SOFTWARE": "Tìm phần mềm...",
+      "PAGINATION_INFO": "Trang {0} / {1} ({2} phần mềm)",
+      "SOFTWARE": {
+        "NAME": "Tên phần mềm",
+        "PUBLISHER": "Nhà phát hành",
+        "VERSION": "Phiên bản",
+        "CATEGORY": "Danh mục"
+      }
     }
   }
 }

@@ -156,6 +156,39 @@
       "IP_ADDRESS": "IP address",
       "DEVICE": "Device",
       "STATE": "Command state"
+    },
+    "DETAIL": {
+      "LOADING": "Loading device information...",
+      "NO_INFO": "No detailed information is available for this device.",
+      "NAME": "Device name",
+      "STATUS": "Status",
+      "LAST_SEEN": "Last seen",
+      "IP_ADDRESS": "IP address",
+      "MAC_ADDRESS": "MAC address",
+      "OS_NAME": "Operating system",
+      "OS_VERSION": "OS version",
+      "OS_ARCH": "Architecture",
+      "MANUFACTURER": "Manufacturer",
+      "MODEL": "Model",
+      "SERIAL_NUMBER": "Serial number",
+      "BIOS_VERSION": "BIOS version",
+      "ASSET_TAG": "Asset tag",
+      "CPU": "CPU",
+      "CPU_CORES": "CPU cores",
+      "MEMORY_GB": "RAM (GB)",
+      "USER_ID": "User account",
+      "WORKGROUP": "Workgroup",
+      "DOMAIN": "Domain",
+      "LAST_INVENTORY": "Last inventory",
+      "AGENT_VERSION": "Agent version",
+      "SEARCH_SOFTWARE": "Search software...",
+      "PAGINATION_INFO": "Page {0} of {1} ({2} software)",
+      "SOFTWARE": {
+        "NAME": "Software name",
+        "PUBLISHER": "Publisher",
+        "VERSION": "Version",
+        "CATEGORY": "Category"
+      }
     }
   }
 }
