@@ -156,6 +156,13 @@
       "IP_ADDRESS": "IP address",
       "DEVICE": "Device",
       "STATE": "Command state"
+    },
+    "LIST": {
+      "TITLE": "Device list",
+      "SEARCH_PLACEHOLDER": "Search by device name",
+      "FILTER_ALL": "All",
+      "LOADING": "Loading device list...",
+      "SUMMARY": "Total: {{total}} · Online: {{online}} · Offline: {{offline}}"
     }
   }
 }
