@@ -117,13 +117,45 @@
     "VERSION": "Phiên bản"
   },
   "MENU": {
-    "DASHBOARD": "Trang chủ"
+    "DASHBOARD": "Trang chủ",
+    "OCS": "Quản lý máy (OCS)",
+    "OCS_DEVICES": "Danh sách máy",
+    "OCS_COMMANDS": "Lịch sử lệnh"
   },
   "PAGE_TITLE": {
-    "DASHBOARD": "Trang chủ"
+    "DASHBOARD": "Trang chủ",
+    "OCS_DEVICES": "Danh sách máy",
+    "OCS_DEVICE_DETAIL": "Chi tiết máy",
+    "OCS_COMMANDS": "Lịch sử lệnh"
   },
   "DASHBOARD": {
     "TITLE": "Trang chủ",
     "SUBTITLE": "Tổng quan không gian làm việc"
+  },
+  "OCS": {
+    "TITLE": "Quản lý máy (OCS)",
+    "PLACEHOLDER": "Đang được phát triển.",
+    "REFRESH": "Làm mới",
+    "NOT_FOUND": "Không tìm thấy máy này.",
+    "BACK_TO_LIST": "Quay lại danh sách",
+    "VIEW_COMMAND_HISTORY": "Xem lịch sử lệnh",
+    "STATUS": {
+      "ONLINE": "Trực tuyến",
+      "OFFLINE": "Ngoại tuyến"
+    },
+    "TAB": {
+      "INFO": "Thông tin",
+      "SOFTWARE": "Phần mềm"
+    },
+    "COLUMN": {
+      "NAME": "Tên máy",
+      "STATUS": "Trạng thái",
+      "LAST_SEEN": "Lần cuối hoạt động",
+      "OS": "Hệ điều hành",
+      "USER": "Người dùng",
+      "IP_ADDRESS": "Địa chỉ IP",
+      "DEVICE": "Máy",
+      "STATE": "Trạng thái lệnh"
+    }
   }
 }
