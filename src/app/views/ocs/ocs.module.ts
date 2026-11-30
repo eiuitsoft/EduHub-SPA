@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
+import { DevExtremeShareModule } from '@/core/services/shared/devextreme/devextreme-share.module';
 import { OcsRoutingModule } from './ocs-routing.module';
 import { OcsCommandListComponent } from './ocs-command-list/ocs-command-list.component';
 import { OcsDeviceDetailComponent } from './ocs-device-detail/ocs-device-detail.component';
@@ -13,6 +14,11 @@ import { OcsDeviceListComponent } from './ocs-device-list/ocs-device-list.compon
     OcsDeviceDetailComponent,
     OcsCommandListComponent
   ],
-  imports: [CommonModule, TranslateModule, OcsRoutingModule]
+  imports: [
+    CommonModule,
+    TranslateModule,
+    DevExtremeShareModule,
+    OcsRoutingModule
+  ]
 })
 export class OcsModule {}

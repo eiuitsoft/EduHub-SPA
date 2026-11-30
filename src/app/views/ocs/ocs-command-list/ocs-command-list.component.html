@@ -1,1 +1,80 @@
-<div class="p-3 text-muted">{{ 'OCS.PLACEHOLDER' | translate }}</div>
+<div class="content-header p-3">
+  <!-- Thanh công cụ: bộ lọc máy (đồng bộ ?device=) và nút làm mới, không polling -->
+  <div class="d-flex flex-wrap justify-content-between align-items-end mb-3">
+    <div class="d-flex flex-wrap align-items-end gap-2">
+      <dx-select-box
+        [dataSource]="deviceOptions"
+        valueExpr="value"
+        [displayExpr]="getDeviceOptionLabel"
+        [value]="selectedDevice"
+        [searchEnabled]="true"
+        [width]="320"
+        [label]="'OCS.COMMANDS.FILTER_DEVICE' | translate"
+        labelMode="static"
+        (onValueChanged)="onDeviceFilterChange($event.value)"
+      ></dx-select-box>
+      <dx-button
+        icon="refresh"
+        stylingMode="outlined"
+        [text]="'OCS.REFRESH' | translate"
+        [disabled]="isLoading"
+        (onClick)="onRefresh()"
+      ></dx-button>
+    </div>
+    <div class="text-muted">
+      {{ 'OCS.COMMANDS.TOTAL' | translate: { count: total } }}
+    </div>
+  </div>
+
+  <dx-data-grid
+    [dataSource]="commands"
+    keyExpr="id"
+    [showBorders]="true"
+    [showRowLines]="true"
+    [showColumnLines]="true"
+    [rowAlternationEnabled]="true"
+    [allowColumnResizing]="true"
+    [columnAutoWidth]="true"
+    [noDataText]="'MESSAGES.NO_DATA' | translate"
+  >
+    <!-- Sắp xếp và phân trang phía client; mặc định mới nhất lên đầu -->
+    <dxo-paging [pageSize]="25"></dxo-paging>
+    <dxo-pager
+      [showPageSizeSelector]="true"
+      [allowedPageSizes]="[10, 25, 50]"
+      [showInfo]="true"
+    ></dxo-pager>
+
+    <dxi-column
+      dataField="id"
+      [caption]="'OCS.COMMANDS.COLUMN.ID' | translate"
+      [width]="80"
+      alignment="center"
+    ></dxi-column>
+    <dxi-column
+      dataField="device_name"
+      [caption]="'OCS.COMMANDS.COLUMN.DEVICE_NAME' | translate"
+    ></dxi-column>
+    <dxi-column
+      dataField="command"
+      [caption]="'OCS.COMMANDS.COLUMN.COMMAND' | translate"
+    ></dxi-column>
+    <dxi-column
+      dataField="status"
+      [caption]="'OCS.COMMANDS.COLUMN.STATUS' | translate"
+      [width]="140"
+      alignment="center"
+    ></dxi-column>
+    <dxi-column
+      dataField="created_at"
+      [caption]="'OCS.COMMANDS.COLUMN.CREATED_AT' | translate"
+      sortOrder="desc"
+      [width]="180"
+    ></dxi-column>
+    <dxi-column
+      dataField="executed_at"
+      [caption]="'OCS.COMMANDS.COLUMN.EXECUTED_AT' | translate"
+      [width]="180"
+    ></dxi-column>
+  </dx-data-grid>
+</div>

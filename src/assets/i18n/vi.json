@@ -156,6 +156,19 @@
       "IP_ADDRESS": "Địa chỉ IP",
       "DEVICE": "Máy",
       "STATE": "Trạng thái lệnh"
+    },
+    "COMMANDS": {
+      "FILTER_DEVICE": "Máy",
+      "ALL_DEVICES": "Tất cả máy",
+      "TOTAL": "Tổng: {{count}}",
+      "COLUMN": {
+        "ID": "ID",
+        "DEVICE_NAME": "Máy",
+        "COMMAND": "Lệnh",
+        "STATUS": "Trạng thái",
+        "CREATED_AT": "Thời điểm tạo",
+        "EXECUTED_AT": "Thời điểm thực thi"
+      }
     }
   }
 }
