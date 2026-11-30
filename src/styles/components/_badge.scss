@@ -1,0 +1,17 @@
+// ==========================================
+// BADGE STYLES
+// ==========================================
+
+.badge {
+  font-weight: 500 !important;
+  font-size: 90% !important;
+}
+
+.badge-eiu {
+  color: var(--color-white);
+  background-color: var(--color-eiu-main);
+  font-size: 85% !important;
+  font-weight: 500 !important;
+  line-height: 14px;
+  margin-bottom: 3px;
+}

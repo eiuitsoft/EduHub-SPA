@@ -1,0 +1,16 @@
+// ==========================================
+// DATAGRID ACTIONS & TABLE SCROLL HELPERS
+// ==========================================
+
+.grid-header-actions {
+  gap: 0.5rem;
+}
+
+.grid-with-column-chooser:not(.grid-with-toolbar) .dx-datagrid-header-panel {
+  display: none;
+}
+
+.scroll-table {
+  overflow-x: auto;
+  width: 100%;
+}

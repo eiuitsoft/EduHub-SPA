@@ -1,0 +1,25 @@
+<header class="page-header">
+  <div class="page-header__inner container-fluid">
+    <div class="page-header__main">
+      <span class="page-header__accent" aria-hidden="true"></span>
+      <h1 class="page-header__title">{{ title }}</h1>
+    </div>
+
+    <nav class="page-header__nav" aria-label="breadcrumb">
+      <ol class="page-header__trail">
+        <li class="page-header__item">
+          <a [href]="home_link" class="page-header__link">
+            <i class="fas fa-home page-header__link-icon" aria-hidden="true"></i>
+            <span>{{ home_title }}</span>
+          </a>
+        </li>
+        <li class="page-header__divider" aria-hidden="true">
+          <i class="fas fa-chevron-right"></i>
+        </li>
+        <li class="page-header__item page-header__item--current">
+          <span class="page-header__current">{{ title }}</span>
+        </li>
+      </ol>
+    </nav>
+  </div>
+</header>

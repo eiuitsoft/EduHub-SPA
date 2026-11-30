@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Silent SSO check</title>
+  </head>
+  <body>
+    <script>
+      // Gửi thông điệp SSO kết quả về cho cửa sổ cha
+      parent.postMessage(location.href, location.origin);
+    </script>
+  </body>
+</html>

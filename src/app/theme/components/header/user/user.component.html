@@ -1,0 +1,55 @@
+<pf-dropdown hide-arrow class="user-menu">
+  <div slot="button">
+    <a class="nav-link">
+      <div class="flex">
+        <pf-image
+          [src]="userInfo?.picture"
+          fallback-src="assets/img/icons/default-profile.png"
+          class="user-image-small"
+          width="20"
+          height="20"
+          [alt]="userInfo?.fullName"
+          rounded
+        ></pf-image>
+        <span class="text-grey-8 text-capitalize user-name">{{
+          userInfo?.fullName
+        }}</span>
+      </div>
+    </a>
+  </div>
+  <div slot="menu">
+    <li class="user-header bg-eiu-primary">
+      <pf-image
+        [src]="userInfo?.picture"
+        fallback-src="assets/img/icons/default-profile.png"
+        class="user-image-big"
+        [alt]="userInfo?.fullName"
+        width="90"
+        height="90"
+        rounded
+      ></pf-image>
+
+      <p>
+        <span>{{ userInfo?.email }}</span>
+        <small>
+          {{ 'COMMONS.MANAGED_BY' | translate }}
+          <span class="mr-2">eiu.edu.vn</span>
+        </small>
+      </p>
+    </li>
+    <!-- Menu Footer-->
+    <li class="user-footer">
+      <a
+        [routerLink]="['/pages/users/profile']"
+        class="btn btn-default btn-flat float-left"
+      >
+        <i class="fa fa-user mr-1"></i>
+        {{ 'BUTTON.PROFILE' | translate }}
+      </a>
+      <a (click)="logout()" class="btn btn-default btn-flat float-right">
+        <i class="fa fa-sign-out-alt mr-1"></i>
+        {{ 'BUTTON.LOGOUT' | translate }}
+      </a>
+    </li>
+  </div>
+</pf-dropdown>

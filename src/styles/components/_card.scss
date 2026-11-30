@@ -1,0 +1,32 @@
+// ==========================================
+// CARD & CARD LINK STYLES
+// ==========================================
+
+.card-link {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-wrap: pretty;
+
+  .icon-new-tab {
+    filter: invert(0.5) sepia(1) saturate(15) hue-rotate(175deg);
+  }
+}
+
+.card-eiu.card-outline {
+  border-top: 3px solid var(--color-eiu-main);
+}
+
+.card-eiu-main.card-outline {
+  border-top: 3px solid var(--color-eiu-main);
+}
+
+.card-eiu-primary.card-outline {
+  border-top: 3px solid var(--color-eiu-primary);
+}
+
+.card-title {
+  font-weight: 500;
+  line-height: 22px;
+  font-size: 18px !important;
+  letter-spacing: 0.25px;
+}

@@ -1,0 +1,17 @@
+// ==========================================
+// USER AVATAR & PLACEHOLDER STYLES
+// ==========================================
+
+.user-avatar-placeholder {
+  width: 32px;
+  height: 32px;
+  background-color: #e9ecef;
+  color: #495057;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 14px;
+  flex-shrink: 0;
+}

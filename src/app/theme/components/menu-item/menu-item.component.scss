@@ -1,0 +1,29 @@
+:host {
+  cursor: pointer;
+}
+
+.nav-link-main {
+  padding-left: 5px;
+  padding-right: 5px;
+  font-size: 18px;
+}
+
+.nav-treeview > .nav-item > .nav-link {
+  font-size: 16px !important;
+  padding-left: 25px;
+
+  i {
+     font-size: 16px !important;
+  }
+}
+
+.nav-treeview > .sub-item {
+  padding-left: 25px;
+}
+
+.nav-treeview > .sub-item > .nav-link {
+  font-size: 14px !important;
+  i {
+     font-size: 14px !important;
+  }
+}

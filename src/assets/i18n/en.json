@@ -1,0 +1,129 @@
+{
+  "ACCESS_DENIED": {
+    "BACK_TO_HOME": "Back to Home",
+    "MESSAGE": "You do not have permission to access this page right now!",
+    "TITLE": "Access Denied"
+  },
+  "AUTH": {
+    "CONNECTION_ERROR_MSG": "Unable to verify permissions at this time. Please try again later.",
+    "CONNECTION_ERROR_TITLE": "Connection Error"
+  },
+  "CAPTION": {
+    "ACTION_DENIED": "Action denied",
+    "ARE_YOU_SURE": "Are you sure?",
+    "CONFIRM": "Confirm",
+    "CONFIRM_ACTION": "Confirm action",
+    "CONFIRM_DELETE": "Confirm delete",
+    "ERROR": "Error",
+    "INFO": "Info!",
+    "NOTIFICATION": "Notification",
+    "SUCCESS": "Success",
+    "WARNING": "Warning"
+  },
+  "PAGINATION": {
+    "FIRST": "First page",
+    "LAST": "Last page",
+    "NEXT": "Next page",
+    "PREVIOUS": "Previous page"
+  },
+  "BUTTON": {
+    "ADD": "Add new",
+    "BACK": "Back",
+    "CANCEL": "Cancel",
+    "CONFIRM": "Confirm",
+    "DELETE": "Delete",
+    "DOWNLOAD": "Download",
+    "EDIT": "Edit",
+    "LOGIN": "Login",
+    "LOGOUT": "Logout",
+    "PROFILE": "Profile",
+    "REFRESH": "Refresh",
+    "RESET": "Reset",
+    "SAVE": "Save",
+    "SEARCH": "Search",
+    "SUBMIT_REPORT": "Submit report",
+    "UPDATE": "Update",
+    "UPLOAD": "Upload",
+    "VIEW": "View",
+    "VIEW_DETAILS": "View details",
+    "APPLY_FILTER": "Apply Filter",
+    "CHOOSE_FILE": "Choose file",
+    "COLLAPSE": "Collapse",
+    "EXPAND": "Expand"
+  },
+  "MESSAGES": {
+    "ACCESS_DENIED_PAGE": "You do not have permission to access this page right now",
+    "ADD_SUCCESS": "Added successfully",
+    "CONFIRM_SURE_DELETE_DATA": "Are you sure you want to delete this data?",
+    "COPY_CLIPBOARD_FAILED": "Failed to copy to clipboard. Please try again later.",
+    "DATA_INVALID": "Invalid data. Please check again.",
+    "DATA_UPLOADED_SUCCESS": "Data uploaded successfully.",
+    "DELETE_FAILED": "Delete failed. Please try again.",
+    "DELETE_SUCCESS": "Deleted successfully.",
+    "DOWNLOAD_FILE_FAILED": "Download file failed. Please try again.",
+    "ERROR_OCCURRED": "An error occurred. Please try again.",
+    "FILE_NOT_SUPPORTED": "Unsupported file type. Please upload the correct file.",
+    "FILE_SIZE_EXCEEDED": "File \"{{fileName}}\" exceeds the size limit ({{maxSize}}MB). Please select another file.",
+    "GET_ERROR": "Failed to retrieve data. Please try again.",
+    "LINK_COPIED": "Link copied to clipboard!",
+    "LOGIN_SUCCESS": "Login successful. Welcome!",
+    "LOGOUT_SUCCESS": "Logout successful. See you again!",
+    "NO_DATA": "No data available!",
+    "NOT_FOUND_DATA": "No data found. Please try again.",
+    "PROCESSING_DATA": "Processing data. Please wait...",
+    "REQUIRED": "Please fill in all required information before continuing.",
+    "SUBMIT_SUCCESS": "Data submitted successfully.",
+    "SUCCESS": "Success",
+    "UNEXPECTED_ERROR": "An unexpected error occurred. Please try again later.",
+    "UPDATE_FAIL": "Data update failed. Please try again.",
+    "UPDATE_SUCCESS": "Data updated successfully."
+  },
+  "VALIDATOR_MESSAGE": {
+    "CHECK_BEFORE_CONTINUE": "Please check the information carefully before continue!",
+    "CONFIRM_ACTION": "Are you sure you want to perform this action?",
+    "CONFIRM_DELETE_FILE": "Are you sure you want to delete this file?",
+    "DELETE_WARNING": "Are you sure you want to delete this record? This action cannot be undone.",
+    "INTEGER_ONLY": "Only integer values are allowed.",
+    "LEAVE_PAGE_WARNING": "Are you sure you want to leave this page? All unsaved changes will be lost!",
+    "MAX_LENGTH": "Maximum {{number}} characters.",
+    "MIN_LENGTH": "Minimum {{number}} characters.",
+    "PLEASE_SELECT_FILE": "Please select a file to upload!",
+    "REQUIRED_FIELD": "Required field",
+    "REQUIRED_FIELD_WITH_NAME": "{{field}} is required.",
+    "REQUIRED_SELECTION": "Selection is required.",
+    "START_DATE_BEFORE_END_DATE": "Start date must be before end date"
+  },
+  "COMMONS": {
+    "ACTION": "Action",
+    "ACTIONS": "Actions",
+    "ALL_RIGHTS_RESERVED": "All rights reserved",
+    "CANCEL": "Cancel",
+    "CODE": "Code",
+    "CONFIRM": "Confirm",
+    "COPYRIGHT": "Copyright",
+    "DASHBOARD": "Dashboard",
+    "DELETE": "Delete",
+    "DESCRIPTION": "Description",
+    "EMAIL": "Email",
+    "FULL_NAME": "Full name",
+    "HOME": "Home",
+    "LOADING": "Loading...",
+    "MANAGED_BY": "Managed by",
+    "NAME": "Name",
+    "NOTE": "Note",
+    "PROFILE": "Profile",
+    "STATUS": "Status",
+    "ACTIVE": "Active",
+    "VERSION": "Version"
+  },
+  "MENU": {
+    "DASHBOARD": "Dashboard"
+  },
+  "PAGE_TITLE": {
+    "DASHBOARD": "Dashboard"
+  },
+  "DASHBOARD": {
+    "TITLE": "Dashboard",
+    "SUBTITLE": "Overview of your workspace"
+  }
+}

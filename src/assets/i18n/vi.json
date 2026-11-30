@@ -1,0 +1,129 @@
+{
+  "ACCESS_DENIED": {
+    "BACK_TO_HOME": "Về trang chủ",
+    "MESSAGE": "Bạn không có quyền truy cập trang này ngay bây giờ!",
+    "TITLE": "Truy cập bị từ chối"
+  },
+  "AUTH": {
+    "CONNECTION_ERROR_MSG": "Không thể xác thực quyền lúc này. Vui lòng thử lại sau.",
+    "CONNECTION_ERROR_TITLE": "Lỗi kết nối"
+  },
+  "CAPTION": {
+    "ACTION_DENIED": "Hành động bị từ chối",
+    "ARE_YOU_SURE": "Bạn có chắc không?",
+    "CONFIRM": "Xác nhận",
+    "CONFIRM_ACTION": "Xác nhận hành động",
+    "CONFIRM_DELETE": "Xác nhận xóa",
+    "ERROR": "Lỗi",
+    "INFO": "Thông tin",
+    "NOTIFICATION": "Thông báo",
+    "SUCCESS": "Thành công",
+    "WARNING": "Cảnh báo"
+  },
+  "PAGINATION": {
+    "FIRST": "Trang đầu",
+    "LAST": "Trang cuối",
+    "NEXT": "Trang sau",
+    "PREVIOUS": "Trang trước"
+  },
+  "BUTTON": {
+    "ADD": "Thêm mới",
+    "BACK": "Trở về",
+    "CANCEL": "Hủy",
+    "CONFIRM": "Xác nhận",
+    "DELETE": "Xóa",
+    "DOWNLOAD": "Tải xuống",
+    "EDIT": "Chỉnh sửa",
+    "LOGIN": "Đăng nhập",
+    "LOGOUT": "Đăng xuất",
+    "PROFILE": "Hồ sơ cá nhân",
+    "REFRESH": "Làm mới",
+    "RESET": "Đặt lại",
+    "SAVE": "Lưu lại",
+    "SEARCH": "Tìm kiếm",
+    "SUBMIT_REPORT": "Gửi báo cáo",
+    "UPDATE": "Cập nhật",
+    "UPLOAD": "Tải lên",
+    "VIEW": "Xem",
+    "VIEW_DETAILS": "Xem chi tiết",
+    "APPLY_FILTER": "Lọc dữ liệu",
+    "CHOOSE_FILE": "Chọn file",
+    "COLLAPSE": "Thu gọn",
+    "EXPAND": "Mở rộng"
+  },
+  "MESSAGES": {
+    "ACCESS_DENIED_PAGE": "Bạn không có quyền truy cập trang này ngay bây giờ!",
+    "ADD_SUCCESS": "Thêm mới thành công",
+    "CONFIRM_SURE_DELETE_DATA": "Bạn có chắc muốn xoá dữ liệu này.",
+    "COPY_CLIPBOARD_FAILED": "Không thể sao chép vào bộ nhớ tạm. Vui lòng thử lại sau.",
+    "DATA_INVALID": "Dữ liệu không hợp lệ. Vui lòng kiểm tra lại.",
+    "DATA_UPLOADED_SUCCESS": "Dữ liệu đã được tải thành công.",
+    "DELETE_FAILED": "Xóa không thành công. Vui lòng thử lại.",
+    "DELETE_SUCCESS": "Dữ liệu đã được xóa thành công.",
+    "DOWNLOAD_FILE_FAILED": "Tải file không thành công. Vui lòng thử lại.",
+    "ERROR_OCCURRED": "Có lỗi xảy ra, vui lòng thử lại.",
+    "FILE_NOT_SUPPORTED": "Định dạng file không được hỗ trợ. Vui lòng tải lên file đúng định dạng.",
+    "FILE_SIZE_EXCEEDED": "File \"{{fileName}}\" vượt quá dung lượng cho phép ({{maxSize}}MB). Vui lòng chọn file khác.",
+    "GET_ERROR": "Lấy dữ liệu không thành công. Vui lòng thử lại.",
+    "LINK_COPIED": "Đã sao chép liên kết!",
+    "LOGIN_SUCCESS": "Đăng nhập thành công. Chào mừng bạn!",
+    "LOGOUT_SUCCESS": "Đăng xuất thành công. Hẹn gặp lại bạn!",
+    "NO_DATA": "Không có dữ liệu!",
+    "NOT_FOUND_DATA": "Không tìm thấy dữ liệu",
+    "PROCESSING_DATA": "Đang xử lý dữ liệu. Vui lòng chờ...",
+    "REQUIRED": "Vui lòng nhập đầy đủ thông tin trước khi tiếp tục.",
+    "SUBMIT_SUCCESS": "Dữ liệu đã được gửi thành công.",
+    "SUCCESS": "Thành công",
+    "UNEXPECTED_ERROR": "Có lỗi không mong muốn xảy ra. Vui lòng thử lại sau.",
+    "UPDATE_FAIL": "Cập nhật dữ liệu thất bại. Vui lòng thử lại.",
+    "UPDATE_SUCCESS": "Cập nhật dữ liệu thành công."
+  },
+  "VALIDATOR_MESSAGE": {
+    "CHECK_BEFORE_CONTINUE": "Vui lòng kiểm tra kỹ thông tin trước khi tiếp tục!",
+    "CONFIRM_ACTION": "Bạn có chắc chắn muốn thực hiện hành động này không?",
+    "CONFIRM_DELETE_FILE": "Bạn có chắc chắn muốn xóa file này?",
+    "DELETE_WARNING": "Dữ liệu sau khi xoá sẽ không thể phục hồi !",
+    "INTEGER_ONLY": "Chỉ cho phép nhập số nguyên",
+    "LEAVE_PAGE_WARNING": "Bạn có chắc chắn muốn rời khỏi trang này? Tất cả thay đổi chưa lưu sẽ bị mất?",
+    "MAX_LENGTH": "Tối đa {{number}} ký tự.",
+    "MIN_LENGTH": "Tối thiểu {{number}} ký tự.",
+    "PLEASE_SELECT_FILE": "Vui lòng chọn file cần tải lên!",
+    "REQUIRED_FIELD": "Bắt buộc nhập",
+    "REQUIRED_FIELD_WITH_NAME": "{{field}} là bắt buộc",
+    "REQUIRED_SELECTION": "Bắt buộc chọn.",
+    "START_DATE_BEFORE_END_DATE": "Ngày bắt đầu phải nhỏ hơn ngày kết thúc"
+  },
+  "COMMONS": {
+    "ACTION": "Hành động",
+    "ACTIONS": "Thao tác",
+    "ALL_RIGHTS_RESERVED": "All rights reserved",
+    "CANCEL": "Hủy",
+    "CODE": "Mã",
+    "CONFIRM": "Xác nhận",
+    "COPYRIGHT": "Copyright",
+    "DASHBOARD": "Bàn làm việc",
+    "DELETE": "Xóa",
+    "DESCRIPTION": "Mô tả",
+    "EMAIL": "Email",
+    "FULL_NAME": "Họ & Tên",
+    "HOME": "Trang chủ",
+    "LOADING": "Đang tải...",
+    "MANAGED_BY": "Quản lý bởi",
+    "NAME": "Tên",
+    "NOTE": "Lưu ý",
+    "PROFILE": "Hồ sơ cá nhân",
+    "STATUS": "Trạng thái",
+    "ACTIVE": "Hoạt động",
+    "VERSION": "Phiên bản"
+  },
+  "MENU": {
+    "DASHBOARD": "Trang chủ"
+  },
+  "PAGE_TITLE": {
+    "DASHBOARD": "Trang chủ"
+  },
+  "DASHBOARD": {
+    "TITLE": "Trang chủ",
+    "SUBTITLE": "Tổng quan không gian làm việc"
+  }
+}

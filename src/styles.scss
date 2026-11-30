@@ -1,0 +1,19 @@
+// ==========================================
+// EDUHUB GLOBAL STYLES (ENTRY POINT)
+// ==========================================
+
+// 1. Foundation & Core
+@import 'styles/variables';
+@import 'styles/base';
+@import 'styles/utilities';
+
+// 2. Vendors & External Overrides
+@import 'styles/vendors/vendor-imports';
+@import 'styles/vendors/adminlte';
+@import 'styles/vendors/devextreme';
+
+// 3. Shared Components
+@import 'styles/components/badge';
+@import 'styles/components/card';
+@import 'styles/components/grid-actions';
+@import 'styles/components/user-avatar';

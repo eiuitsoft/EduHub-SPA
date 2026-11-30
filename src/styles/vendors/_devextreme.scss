@@ -1,0 +1,237 @@
+// ==========================================
+// DEVEXTREME THEME & COMPONENT OVERRIDES
+// ==========================================
+
+// Popup z-index & links
+.dx-popup-wrapper {
+  z-index: 1050 !important;
+
+  // Responsive popup width on Mobile / Tablet (dialog popups only, exclude dropdown menus / popovers)
+  @media screen and (max-width: 768px) {
+    &:not(.dx-dropdownbutton-popup-wrapper):not(.custom-action-dropdown-popup):not(.dx-dropdowneditor-overlay):not(.dx-popover-wrapper) {
+      .dx-overlay-content {
+        width: 95vw !important;
+        max-width: 95vw !important;
+      }
+    }
+  }
+}
+
+// Action dropdown popup menu
+.custom-action-dropdown-popup {
+  .dx-overlay-content {
+    max-width: 90vw !important;
+  }
+}
+
+.dx-link {
+  background-color: revert !important;
+}
+
+.dx-placeholder {
+  color: #96a3b9 !important;
+  font-size: 14px !important;
+}
+
+.dx-field-item-label-text {
+  color: var(--color-eiu-primary);
+}
+
+// TextEditor & Inputs
+.dx-texteditor.dx-editor-filled .dx-placeholder::before,
+.dx-texteditor.dx-editor-filled .dx-texteditor-input,
+.dx-texteditor.dx-editor-outlined .dx-placeholder::before,
+.dx-texteditor.dx-editor-outlined .dx-texteditor-input {
+  padding: 12px 14px;
+  font-size: 14px;
+}
+
+.dx-texteditor.dx-editor-outlined.dx-state-focused {
+  -webkit-box-shadow: inset 0 0 0 1px var(--color-eiu-primary);
+  box-shadow: inset 0 0 0 1px var(--color-eiu-primary);
+  outline: none;
+}
+
+.dx-texteditor.dx-editor-outlined.dx-state-disabled .dx-texteditor-input,
+.dx-texteditor.dx-editor-outlined.dx-state-readonly .dx-texteditor-input,
+.dx-texteditor.dx-editor-outlined.dx-state-readonly.dx-state-hover
+  .dx-texteditor-input {
+  color: rgb(0, 0, 0);
+  cursor: not-allowed;
+}
+
+.dx-show-clear-button .dx-icon-clear {
+  background-color: transparent !important;
+}
+
+// Toolbar
+.dx-toolbar-label .dx-toolbar-item-content > div {
+  color: var(--color-eiu-primary) !important;
+}
+
+// Buttons
+.dx-button-has-text .dx-button-content {
+  padding: 0px 16px;
+}
+
+.dx-button .dx-button-content {
+  line-height: 24px;
+}
+
+.dx-button-content {
+  padding: 0px 16px;
+}
+
+.dx-button.dx-state-disabled {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.dx-button-text {
+  text-transform: none !important;
+}
+
+// Outlined Warning Button
+.dx-button-mode-outlined.dx-button-warning {
+  background-color: transparent;
+  color: #ffb22b;
+  box-shadow: none;
+  border: 1px solid #ffb22b;
+
+  .dx-icon {
+    color: #ffb22b;
+  }
+
+  &.dx-state-focused,
+  &.dx-state-hover {
+    background-color: rgba(255, 178, 43, 0.08);
+    box-shadow: none;
+    border-color: #ffb22b;
+    color: #ffb22b;
+  }
+
+  &.dx-state-active {
+    background-color: rgba(255, 178, 43, 0.36);
+    box-shadow: none;
+  }
+}
+
+// Custom DataGrid Styles
+.custom-datagrid .dx-datagrid .dx-datagrid-table .dx-header-row > td {
+  padding-top: 13px;
+  padding-bottom: 13px;
+}
+
+.dx-datagrid-addrow-button {
+  top: 4px;
+  z-index: 1;
+  right: 25px;
+}
+
+// DataGrid Headers
+.dx-datagrid-headers {
+  background-color: var(--color-eiu-main);
+  color: var(--color-white);
+}
+
+.dx-datagrid .dx-datagrid-table .dx-header-row > td {
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+.custom-datagrid-header .dx-datagrid-headers {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+  color: #212529 !important;
+}
+
+// DataGrid Cell Sizes & States
+.dx-datagrid
+  .dx-datagrid-content
+  .dx-datagrid-table
+  .dx-row
+  > td.dx-cell-modified:not(.dx-field-item-content):not(.dx-validation-pending),
+.dx-datagrid
+  .dx-datagrid-content
+  .dx-datagrid-table
+  .dx-row
+  > td.dx-datagrid-invalid:not(.dx-field-item-content):not(.dx-validation-pending):not(.dx-datagrid-select-all),
+.dx-datagrid
+  .dx-datagrid-content
+  .dx-datagrid-table
+  .dx-row
+  > td:not(.dx-validation-pending):not(.dx-datagrid-select-all) {
+  font-size: 13px;
+}
+
+// DataGrid Focused Row
+.dx-datagrid-rowsview .dx-row-focused.dx-data-row .dx-command-edit .dx-link,
+.dx-datagrid-rowsview .dx-row-focused.dx-data-row > td:not(.dx-focused),
+.dx-datagrid-rowsview .dx-row-focused.dx-data-row > tr > td:not(.dx-focused) {
+  background-color: var(--color-background-focused);
+  color: var(--color-focused);
+}
+
+.dx-datagrid-rowsview .dx-row-focused.dx-data-row > td,
+.dx-datagrid-rowsview .dx-row-focused.dx-data-row > tr:last-child > td {
+  border-bottom: 1px solid var(--color-border-focused);
+}
+
+.dx-datagrid-rowsview .dx-row-focused.dx-group-row {
+  background-color: var(--color-background-focused);
+  color: var(--color-focused);
+}
+
+.dx-datagrid-rowsview .dx-row-focused.dx-group-row .dx-datagrid-group-closed,
+.dx-datagrid-rowsview .dx-row-focused.dx-group-row .dx-datagrid-group-opened {
+  color: var(--color-focused);
+}
+
+.dx-datagrid-rowsview
+  .dx-row-focused.dx-data-row.dx-edit-row
+  > td.dx-editor-cell:not(.dx-command-select),
+.dx-datagrid-rowsview
+  .dx-row-focused.dx-data-row.dx-edit-row
+  > tr
+  > td.dx-editor-cell:not(.dx-command-select) {
+  background-color: var(--color-background-focused);
+  color: var(--color-focused);
+}
+
+// DevExtreme Tabs
+.dx-tabpanel .dx-tabs-wrapper {
+  background-color: #fff !important;
+  border-bottom: 1px solid #ddd !important;
+}
+
+.dx-tab.dx-tab-selected,
+.dx-tab.dx-tab-selected .dx-icon {
+  color: var(--color-eiu-primary) !important;
+}
+
+.dx-tab.dx-tab-selected::before {
+  height: 1.5px !important;
+  background-color: var(--color-eiu-primary);
+}
+
+.dx-tab-content,
+.dx-tab-text {
+  text-transform: initial !important;
+  line-height: 24px;
+  font-weight: 500;
+}
+
+.dx-placeholder {
+  left: 16px !important;
+}
+
+// Animations
+@keyframes arrowPulseDown {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateY(4px);
+    opacity: 1;
+  }
+}

@@ -1,0 +1,46 @@
+:host ::ng-deep .material-icons{
+    font-size: 20px !important;
+}
+
+
+:host ::ng-deep .mat-radio-label{
+    white-space: inherit;
+}
+
+:host ::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline {
+    color: #6b859c;
+}
+
+/* To change mat form field border color on focus */
+:host ::ng-deep .mat-form-field-appearance-outline.mat-focused .mat-form-field-outline {
+    color: #144069;
+}
+
+:host ::ng-deep .mat-form-field-appearance-outline.mat-focused .mat-form-field-label {
+    color: #144069;
+}
+
+//Radion button
+:host ::ng-deep .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element {
+    opacity: 0 !important;
+    /*click effect color change*/
+    background-color: #144069 !important;
+}
+
+:host ::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle {
+    background-color: #144069 !important;
+    /*inner circle color change*/
+}
+
+:host ::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
+    border-color: #144069 !important;
+    /*outer ring color change*/
+}
+.full-width {
+    width: 100%;
+    font-size: 16px !important;
+}
+
+//Config css material 
+/* To change mat form field border color */
+

@@ -1,0 +1,19 @@
+// This file can be replaced during build by using the `fileReplacements` array.
+// `ng build --prod` replaces `environment.ts` with `environment.prod.ts`.
+// The list of file replacements can be found in `angular.json`.
+
+export const environment = {
+  production: false,
+
+  // EduHub-API (dev, https)
+  API_URL: 'https://localhost:7193/api',
+  API_VERSION: 'v1',
+  APP_VERSION: 'develop',
+  SSO_URL: 'http://localhost:5002',
+
+  KEYCLOAK: {
+    authority: 'http://10.10.53.53:8080',
+    realm: 'eiu',
+    clientId: 'eduhub-spa'
+  }
+};

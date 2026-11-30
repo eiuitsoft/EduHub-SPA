@@ -1,0 +1,34 @@
+<a
+  href="javascript:void(0)"
+  (click)="handleMainMenuAction()"
+  class="nav-link nav-link-main"
+  [ngClass]="{ active: isMainActive || isOneOfChildrenActive }"
+  [hidden]="!showMenu()"
+>
+  <i class="nav-icon {{ menuItem.iconClasses }}"></i>
+  <p>
+    {{ menuItem.name }}
+    <i
+      *ngIf="isExpandable && menuItem.children?.length > 0"
+      class="right fas fa-angle-right"
+      [@rotate]="isMenuExtended"
+    ></i>
+  </p>
+</a>
+<ul
+  class="nav nav-treeview"
+  *ngFor="let item of menuItem.children"
+  [@openClose]="isMenuExtended"
+>
+  <li class="nav-item">
+    <a
+      [routerLink]="item.path"
+      [routerLinkActive]="'active'"
+      class="nav-link"
+      [hidden]="!showMenu(item)"
+    >
+      <i class="nav-icon {{ item.iconClasses }}"></i>
+      <p>{{ item.name }}</p>
+    </a>
+  </li>
+</ul>

@@ -1,0 +1,45 @@
+// ==========================================
+// VENDOR STYLESHEETS & GENERAL BUTTONS
+// ==========================================
+
+// Vendor Fonts & Icons
+@import url('https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.3.0/css/flag-icon.min.css');
+@import url('https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700');
+
+// AdminLTE & Plugins
+@import '~admin-lte/plugins/fontawesome-free/css/all.min.css';
+@import '~admin-lte/plugins/icheck-bootstrap/icheck-bootstrap.min.css';
+@import '~admin-lte/dist/css/adminlte.min.css';
+
+// Ngx Toastr
+@import 'ngx-toastr/toastr';
+
+// Ladda Button Loading
+.ladda-button[data-style='expand-right'][data-loading] {
+  padding-right: 40px !important;
+}
+
+// Button Disabled State
+.btn.disabled,
+.btn:disabled {
+  background: #a2a2a2;
+  color: black;
+  border-color: #a2a2a2;
+}
+
+// Responsive Buttons
+@media (max-width: 600px) {
+  .btn-save,
+  .btn-reset {
+    float: none !important;
+    margin: 0 !important;
+  }
+}
+
+@media all and (max-width: 30em) {
+  .btn {
+    display: block;
+    margin: 0.4em auto;
+  }
+}

@@ -1,0 +1,28 @@
+{{ truncate(text, limit, completeWords, ellipsis) }}
+<a
+  style="cursor: pointer"
+  (click)="isPopupVisible = true"
+  *ngIf="showLinkMore && isShowLinkMore"
+  >xem thêm</a
+>
+
+<dx-popup
+  [(visible)]="isPopupVisible"
+  [showTitle]="true"
+  title="{{ 'BUTTON.SAVE' | translate }}"
+  [showCloseButton]="true"
+  [hideOnOutsideClick]="true"
+  [resizeEnabled]="true"
+  [dragEnabled]="false"
+  width="520px"
+  [maxWidth]="'95vw'"
+  height="auto"
+  [maxHeight]="'85vh'"
+  position="center"
+>
+  <dx-scroll-view width="100%" height="100%" [scrollByContent]="true">
+    <div class="mr-3 ml-3">
+      {{ text }}
+    </div>
+  </dx-scroll-view>
+</dx-popup>

@@ -1,0 +1,120 @@
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+pf-dropdown {
+  border: none;
+  width: 3rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  --pf-dropdown-menu-min-width: 10rem;
+
+  .dropdown-item {
+    padding: 0.5rem 1rem;
+  }
+
+  .text-sm {
+    margin-bottom: 0;
+  }
+  .dropdown-divider {
+    margin: 0;
+  }
+}
+
+.switch {
+  position: relative;
+  display: inline-flex;
+  margin: 0 5px;
+  height: 28px;
+  vertical-align: middle;
+}
+
+.switch > span {
+  position: absolute;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  font-weight: bold;
+  font-size: 11px;
+  text-transform: uppercase;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+  width: 50%;
+  box-sizing: border-box; /* keep paddings inside width */
+}
+
+input.check-toggle-round-flat:checked ~ .off {
+  color: var(--color-eiu-primary);
+}
+
+input.check-toggle-round-flat:checked ~ .on {
+  color: #fff;
+}
+
+.switch > span.on {
+  left: 0;
+  padding-left: 2px;
+  color: var(--color-eiu-primary);
+}
+
+.switch > span.off {
+  right: 0;
+  padding-right: 4px;
+  color: #fff;
+}
+
+.check-toggle {
+  position: absolute;
+  margin-left: -9999px;
+  visibility: hidden;
+}
+.check-toggle + label {
+  display: block;
+  position: relative;
+  cursor: pointer;
+  outline: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+input.check-toggle-round-flat + label {
+  padding: 2px;
+  width: 78px;
+  height: 28px;
+  background-color: var(--color-eiu-primary);
+  border-radius: 16px;
+}
+input.check-toggle-round-flat + label:before,
+input.check-toggle-round-flat + label:after {
+  display: block;
+  position: absolute;
+  content: '';
+}
+
+input.check-toggle-round-flat + label:before {
+  top: 2px;
+  left: 2px;
+  bottom: 2px;
+  right: 2px;
+  background-color: var(--color-eiu-primary);
+  border-radius: 60px;
+}
+input.check-toggle-round-flat + label:after {
+  top: 4px;
+  left: 4px;
+  bottom: 5px;
+  width: 34px;
+  background-color: #fff;
+  border-radius: 50px;
+  transition: margin 0.2s ease;
+}
+
+input.check-toggle-round-flat:checked + label:after {
+  margin-left: 36px;
+}

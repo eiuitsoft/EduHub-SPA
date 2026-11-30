@@ -1,0 +1,16 @@
+<li class="nav-item">
+  <div class="switch">
+    <!-- checkbox checked when currentLang is 'en' -->
+    <input
+      id="language-toggle"
+      class="check-toggle check-toggle-round-flat"
+      type="checkbox"
+      [checked]="currentLang === 'en'"
+      (change)="onToggleLanguage($event)"
+      title="Toggle language between Vietnamese and English"
+    />
+    <label for="language-toggle"></label>
+    <span class="on">VN</span>
+    <span class="off">EN</span>
+  </div>
+</li>
