@@ -54,3 +54,6 @@ playwright-report/
 blob-report/
 playwright/.cache/
 
+
+# Tài liệu/ghi chú nội bộ của agent, không đưa vào repo
+.atl/

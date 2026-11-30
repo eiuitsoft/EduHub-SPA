@@ -4,7 +4,7 @@ import { filter } from 'rxjs/operators';
 import { openCloseAnimation, rotateAnimation } from './menu-item.animations';
 import { TokenService } from '@/core/services/token/token.service';
 import { UserToken } from '@/core/models/user/user-token';
-import { hasAnyRole } from '@/core/utils/user-role.util';
+import { hasAnyRole, hasPermission } from '@/core/utils/user-role.util';
 
 @Component({
   selector: 'app-menu-item',
@@ -74,9 +74,16 @@ export class MenuItemComponent implements OnInit {
   }
 
   public showMenu(menuChildren: any = null): boolean {
-    const allowedRoles =
-      menuChildren == null ? this.menuItem?.role : menuChildren?.role;
+    const menuTarget = menuChildren == null ? this.menuItem : menuChildren;
 
-    return hasAnyRole(this.userInfo, allowedRoles);
+    if (!hasAnyRole(this.userInfo, menuTarget?.role)) {
+      return false;
+    }
+
+    // Mục có `permission` cần thêm quyền; mục không khai báo giữ nguyên hành vi cũ (chỉ xét role)
+    return (
+      !menuTarget?.permission ||
+      hasPermission(this.userInfo, menuTarget.permission)
+    );
   }
 }

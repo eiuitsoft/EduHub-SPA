@@ -117,13 +117,45 @@
     "VERSION": "Version"
   },
   "MENU": {
-    "DASHBOARD": "Dashboard"
+    "DASHBOARD": "Dashboard",
+    "OCS": "OCS Management",
+    "OCS_DEVICES": "Devices",
+    "OCS_COMMANDS": "Command history"
   },
   "PAGE_TITLE": {
-    "DASHBOARD": "Dashboard"
+    "DASHBOARD": "Dashboard",
+    "OCS_DEVICES": "Devices",
+    "OCS_DEVICE_DETAIL": "Device details",
+    "OCS_COMMANDS": "Command history"
   },
   "DASHBOARD": {
     "TITLE": "Dashboard",
     "SUBTITLE": "Overview of your workspace"
+  },
+  "OCS": {
+    "TITLE": "OCS Management",
+    "PLACEHOLDER": "Under development.",
+    "REFRESH": "Refresh",
+    "NOT_FOUND": "Device not found.",
+    "BACK_TO_LIST": "Back to list",
+    "VIEW_COMMAND_HISTORY": "View command history",
+    "STATUS": {
+      "ONLINE": "Online",
+      "OFFLINE": "Offline"
+    },
+    "TAB": {
+      "INFO": "Info",
+      "SOFTWARE": "Software"
+    },
+    "COLUMN": {
+      "NAME": "Device name",
+      "STATUS": "Status",
+      "LAST_SEEN": "Last seen",
+      "OS": "Operating system",
+      "USER": "User",
+      "IP_ADDRESS": "IP address",
+      "DEVICE": "Device",
+      "STATE": "Command state"
+    }
   }
 }

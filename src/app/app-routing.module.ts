@@ -22,6 +22,12 @@ const routes: Routes = [
           import('./views/dashboard/dashboard.module').then(
             (m) => m.DashboardModule
           )
+      },
+      {
+        // Khu vực OCS: quyền kiểm tra ở từng route bằng PermissionGuard
+        path: 'ocs',
+        loadChildren: () =>
+          import('./views/ocs/ocs.module').then((m) => m.OcsModule)
       }
     ]
   },

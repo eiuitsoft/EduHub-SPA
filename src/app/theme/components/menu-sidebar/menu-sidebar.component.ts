@@ -8,11 +8,15 @@ import {
 import { TranslateService } from '@ngx-translate/core';
 import { Subject } from 'rxjs';
 import { take, takeUntil } from 'rxjs/operators';
+import { OcsPermissionConst } from '@/core/constants/ocs-permission.const';
 
 const BASE_CLASSES = 'main-sidebar elevation-4';
 
 export enum MenuTitleKey {
-  DASHBOARD = 'MENU.DASHBOARD'
+  DASHBOARD = 'MENU.DASHBOARD',
+  OCS = 'MENU.OCS',
+  OCS_DEVICES = 'MENU.OCS_DEVICES',
+  OCS_COMMANDS = 'MENU.OCS_COMMANDS'
 }
 
 export interface IMenuItem {
@@ -21,6 +25,8 @@ export interface IMenuItem {
   iconClasses: string;
   path?: string[] | any[];
   role: string[];
+  /** Mã quyền bổ sung; không khai báo thì chỉ xét role như trước. */
+  permission?: string;
   children?: IMenuItem[];
 }
 
@@ -64,6 +70,32 @@ export class MenuSidebarComponent implements OnInit, OnDestroy {
             iconClasses: 'fas fa-tachometer-alt',
             path: ['/dashboard'],
             role: []
+          },
+          // Nhóm OCS: hiện khi có ocs.devices.read; mục lịch sử lệnh cần thêm ocs.commands.read
+          {
+            menuKey: MenuTitleKey.OCS,
+            name: translations[MenuTitleKey.OCS],
+            iconClasses: 'fas fa-network-wired',
+            role: [],
+            permission: OcsPermissionConst.DEVICES_READ,
+            children: [
+              {
+                menuKey: MenuTitleKey.OCS_DEVICES,
+                name: translations[MenuTitleKey.OCS_DEVICES],
+                iconClasses: 'fas fa-desktop',
+                path: ['/ocs/devices'],
+                role: [],
+                permission: OcsPermissionConst.DEVICES_READ
+              },
+              {
+                menuKey: MenuTitleKey.OCS_COMMANDS,
+                name: translations[MenuTitleKey.OCS_COMMANDS],
+                iconClasses: 'fas fa-history',
+                path: ['/ocs/commands'],
+                role: [],
+                permission: OcsPermissionConst.COMMANDS_READ
+              }
+            ]
           }
         ];
       });
