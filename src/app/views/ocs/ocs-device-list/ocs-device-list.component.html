@@ -1,1 +1,92 @@
-<div class="p-3 text-muted">{{ 'OCS.PLACEHOLDER' | translate }}</div>
+<div class="content-header p-3">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+    <h4 class="m-0 text-dark">{{ 'OCS.LIST.TITLE' | translate }}</h4>
+    <dx-button
+      icon="refresh"
+      stylingMode="outlined"
+      [text]="'OCS.REFRESH' | translate"
+      [disabled]="isLoading"
+      (onClick)="onRefresh()"
+    ></dx-button>
+  </div>
+
+  <!-- Số liệu lấy từ phản hồi API (tổng / trực tuyến / ngoại tuyến) -->
+  <div class="text-muted small mb-2">
+    {{ 'OCS.LIST.SUMMARY' | translate: { total: totalCount, online: onlineCount, offline: offlineCount } }}
+  </div>
+
+  <!-- Thanh công cụ: tìm theo tên và lọc trạng thái, đều chạy phía client -->
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+    <dx-text-box
+      width="260"
+      valueChangeEvent="input"
+      [showClearButton]="true"
+      [placeholder]="'OCS.LIST.SEARCH_PLACEHOLDER' | translate"
+      [value]="searchText"
+      (onValueChanged)="onSearchChanged($event.value)"
+    ></dx-text-box>
+
+    <dx-radio-group
+      layout="horizontal"
+      itemTemplate="statusItemTemplate"
+      valueExpr="value"
+      [items]="statusOptions"
+      [value]="statusFilter"
+      (onValueChanged)="onStatusChanged($event.value)"
+    >
+      <div *dxTemplate="let item of 'statusItemTemplate'">{{ item.labelKey | translate }}</div>
+    </dx-radio-group>
+  </div>
+
+  <div *ngIf="isLoading" class="d-flex align-items-center gap-2 mb-2 text-muted">
+    <span class="spinner-border spinner-border-sm" role="status"></span>
+    <span>{{ 'OCS.LIST.LOADING' | translate }}</span>
+  </div>
+
+  <dx-data-grid
+    keyExpr="id"
+    [dataSource]="devices"
+    [filterValue]="filterValue"
+    [showBorders]="true"
+    [showRowLines]="true"
+    [showColumnLines]="true"
+    [rowAlternationEnabled]="true"
+    [allowColumnResizing]="true"
+    [columnAutoWidth]="true"
+    [noDataText]="'MESSAGES.NO_DATA' | translate"
+  >
+    <dxo-paging [pageSize]="25"></dxo-paging>
+    <dxo-pager
+      [showPageSizeSelector]="true"
+      [allowedPageSizes]="[10, 25, 50, 100]"
+      [showNavigationButtons]="true"
+      [showInfo]="true"
+    ></dxo-pager>
+
+    <!-- Tên máy là liên kết tới chi tiết; routerLink tự mã hóa tên (ví dụ "/" thành %2F) -->
+    <dxi-column dataField="name" [caption]="'OCS.COLUMN.NAME' | translate" cellTemplate="nameTemplate"></dxi-column>
+    <div *dxTemplate="let cell of 'nameTemplate'">
+      <a [routerLink]="['/ocs/devices', cell.data.name]">{{ cell.data.name }}</a>
+    </div>
+
+    <!-- Trạng thái: sắp xếp và lọc theo is_online, hiển thị badge đã dịch -->
+    <dxi-column
+      dataField="is_online"
+      dataType="boolean"
+      [caption]="'OCS.COLUMN.STATUS' | translate"
+      cellTemplate="statusTemplate"
+      [width]="140"
+      alignment="center"
+    ></dxi-column>
+    <div *dxTemplate="let cell of 'statusTemplate'">
+      <span class="badge" [ngClass]="cell.data.is_online ? 'badge-success' : 'badge-secondary'">
+        {{ (cell.data.is_online ? 'OCS.STATUS.ONLINE' : 'OCS.STATUS.OFFLINE') | translate }}
+      </span>
+    </div>
+
+    <dxi-column dataField="last_seen" [caption]="'OCS.COLUMN.LAST_SEEN' | translate"></dxi-column>
+    <dxi-column dataField="os.name" [caption]="'OCS.COLUMN.OS' | translate"></dxi-column>
+    <dxi-column dataField="user.user_id" [caption]="'OCS.COLUMN.USER' | translate"></dxi-column>
+    <dxi-column dataField="ip_address" [caption]="'OCS.COLUMN.IP_ADDRESS' | translate"></dxi-column>
+  </dx-data-grid>
+</div>

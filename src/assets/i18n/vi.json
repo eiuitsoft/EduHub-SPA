@@ -189,6 +189,13 @@
         "VERSION": "Phiên bản",
         "CATEGORY": "Danh mục"
       }
+    },
+    "LIST": {
+      "TITLE": "Danh sách máy",
+      "SEARCH_PLACEHOLDER": "Tìm theo tên máy",
+      "FILTER_ALL": "Tất cả",
+      "LOADING": "Đang tải danh sách máy...",
+      "SUMMARY": "Tổng: {{total}} · Trực tuyến: {{online}} · Ngoại tuyến: {{offline}}"
     }
   }
 }
