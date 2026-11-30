@@ -5,6 +5,7 @@ import { DevExtremeShareModule } from '@/core/services/shared/devextreme/devextr
 import { OcsRoutingModule } from './ocs-routing.module';
 import { OcsCommandListComponent } from './ocs-command-list/ocs-command-list.component';
 import { OcsDeviceDetailComponent } from './ocs-device-detail/ocs-device-detail.component';
+import { OcsDeviceInfoComponent } from './ocs-device-detail/ocs-device-info/ocs-device-info.component';
 import { OcsDeviceListComponent } from './ocs-device-list/ocs-device-list.component';
 
 /** Module lazy-load khu vực OCS (danh sách máy, chi tiết máy, lịch sử lệnh). */
@@ -12,6 +13,7 @@ import { OcsDeviceListComponent } from './ocs-device-list/ocs-device-list.compon
   declarations: [
     OcsDeviceListComponent,
     OcsDeviceDetailComponent,
+    OcsDeviceInfoComponent,
     OcsCommandListComponent
   ],
   imports: [

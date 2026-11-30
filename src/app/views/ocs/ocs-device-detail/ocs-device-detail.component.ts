@@ -1,8 +1,153 @@
-import { Component } from '@angular/core';
+import { HttpErrorResponse, HttpStatusCode } from '@angular/common/http';
+import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { EMPTY, Subject } from 'rxjs';
+import {
+  catchError,
+  filter,
+  map,
+  switchMap,
+  takeUntil,
+  tap
+} from 'rxjs/operators';
+import { OcsPermissionConst } from '@/core/constants/ocs-permission.const';
+import { OcsDeviceInfo } from '@/core/models/ocs/ocs-device-info';
+import { OcsSoftwareItem } from '@/core/models/ocs/ocs-software-item';
+import { OcsService } from '@/core/services/ocs/ocs.service';
+import { TokenService } from '@/core/services/token/token.service';
+import { hasPermission } from '@/core/utils/user-role.util';
 
-/** Placeholder: màn hình chi tiết máy sẽ được làm ở #8.3. */
+/** Hai tab của màn hình chi tiết máy. */
+type OcsDeviceDetailTab = 'info' | 'software';
+
+/**
+ * Màn hình chi tiết máy OCS: đọc :name từ route, hiển thị tab Thông tin và Phần mềm.
+ * Phần mềm chỉ tải khi mở tab lần đầu và user có quyền ocs.software.read.
+ */
 @Component({
   selector: 'app-ocs-device-detail',
   templateUrl: './ocs-device-detail.component.html'
 })
-export class OcsDeviceDetailComponent {}
+export class OcsDeviceDetailComponent implements OnInit, OnDestroy {
+  private readonly _route = inject(ActivatedRoute);
+  private readonly _router = inject(Router);
+  private readonly _ocsService = inject(OcsService);
+  private readonly _tokenService = inject(TokenService);
+
+  // Quản lý hủy subscription khi rời màn hình (EIU-FE-COMP-02)
+  private readonly _destroy$ = new Subject<void>();
+
+  /** Tên máy hiện tại, lấy từ route :name. */
+  deviceName = '';
+  device: OcsDeviceInfo | null = null;
+  isLoading = false;
+  /** true khi API trả 404: hiển thị thông báo không tìm thấy thay cho nội dung. */
+  isNotFound = false;
+  activeTab: OcsDeviceDetailTab = 'info';
+
+  // Quyền được tính một lần lúc khởi tạo để template chỉ đọc field
+  canReadSoftware = false;
+  canViewCommands = false;
+
+  software: OcsSoftwareItem[] = [];
+  isSoftwareLoading = false;
+  private _isSoftwareLoaded = false;
+
+  ngOnInit(): void {
+    const user = this._tokenService.userToken;
+    this.canReadSoftware = hasPermission(user, OcsPermissionConst.SOFTWARE_READ);
+    this.canViewCommands = hasPermission(user, OcsPermissionConst.COMMANDS_READ);
+
+    // Mỗi lần :name đổi (chuyển sang máy khác) sẽ tải lại thông tin máy
+    this._route.paramMap
+      .pipe(
+        map((params) => params.get('name') ?? ''),
+        filter((name) => name !== ''),
+        tap((name) => this._resetState(name)),
+        switchMap((name) => this._loadDevice(name)),
+        takeUntil(this._destroy$)
+      )
+      .subscribe();
+  }
+
+  ngOnDestroy(): void {
+    this._destroy$.next();
+    this._destroy$.complete();
+  }
+
+  /** Đổi tab; tab Phần mềm chỉ gọi API ở lần mở đầu tiên. */
+  onSelectTab(tab: OcsDeviceDetailTab): void {
+    this.activeTab = tab;
+    if (tab === 'software') {
+      this._loadSoftwareOnce();
+    }
+  }
+
+  /** Mở lịch sử lệnh đã lọc theo máy hiện tại. */
+  onViewCommandHistory(): void {
+    this._router.navigate(['/ocs/commands'], {
+      queryParams: { device: this.deviceName }
+    });
+  }
+
+  onBackToList(): void {
+    this._router.navigate(['/ocs/devices']);
+  }
+
+  /** Xóa trạng thái của máy cũ trước khi tải máy mới. */
+  private _resetState(name: string): void {
+    this.deviceName = name;
+    this.device = null;
+    this.isNotFound = false;
+    this.activeTab = 'info';
+    this.software = [];
+    this.isSoftwareLoading = false;
+    this._isSoftwareLoaded = false;
+  }
+
+  private _loadDevice(name: string) {
+    this.isLoading = true;
+    return this._ocsService.getDevice(name).pipe(
+      tap((device) => {
+        this.device = device;
+        this.isLoading = false;
+      }),
+      catchError((error: HttpErrorResponse) => {
+        this.isLoading = false;
+        // Chỉ xử lý 404 tại chỗ; lỗi khác đã được ApiInterceptor báo
+        this.isNotFound = error.status === HttpStatusCode.NotFound;
+        return EMPTY;
+      })
+    );
+  }
+
+  private _loadSoftwareOnce(): void {
+    // Không tải khi thiếu quyền, đã tải xong, hoặc đang tải
+    if (!this.canReadSoftware || this._isSoftwareLoaded || this.isSoftwareLoading) {
+      return;
+    }
+
+    const name = this.deviceName;
+    this.isSoftwareLoading = true;
+    this._ocsService
+      .getSoftware(name)
+      .pipe(takeUntil(this._destroy$))
+      .subscribe({
+        next: (list) => {
+          // Bỏ qua phản hồi nếu user đã chuyển sang máy khác trong lúc chờ
+          if (name !== this.deviceName) {
+            return;
+          }
+          this.software = list.apps ?? [];
+          this._isSoftwareLoaded = true;
+          this.isSoftwareLoading = false;
+        },
+        error: () => {
+          // Lỗi đã được ApiInterceptor báo; cho phép thử lại khi mở tab lần sau
+          if (name === this.deviceName) {
+            this.isSoftwareLoading = false;
+          }
+        }
+      });
+  }
+}

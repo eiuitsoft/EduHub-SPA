@@ -1,1 +1,97 @@
-<div class="p-3 text-muted">{{ 'OCS.PLACEHOLDER' | translate }}</div>
+<div class="p-3">
+  <!-- Không tìm thấy máy (HTTP 404) -->
+  <div *ngIf="isNotFound; else deviceContent" class="text-center py-5">
+    <p class="text-muted mb-3">{{ 'OCS.NOT_FOUND' | translate }}</p>
+    <dx-button
+      stylingMode="outlined"
+      [text]="'OCS.BACK_TO_LIST' | translate"
+      (onClick)="onBackToList()"
+    ></dx-button>
+  </div>
+
+  <ng-template #deviceContent>
+    <div class="d-flex justify-content-between align-items-center flex-wrap mb-3">
+      <h4 class="m-0 text-dark">{{ deviceName }}</h4>
+      <dx-button
+        *ngIf="canViewCommands"
+        stylingMode="outlined"
+        [text]="'OCS.VIEW_COMMAND_HISTORY' | translate"
+        (onClick)="onViewCommandHistory()"
+      ></dx-button>
+    </div>
+
+    <ul class="nav nav-tabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button
+          type="button"
+          role="tab"
+          class="nav-link"
+          [class.active]="activeTab === 'info'"
+          (click)="onSelectTab('info')"
+        >
+          {{ 'OCS.TAB.INFO' | translate }}
+        </button>
+      </li>
+      <!-- Tab Phần mềm ẩn hoàn toàn nếu thiếu ocs.software.read -->
+      <li *ngIf="canReadSoftware" class="nav-item" role="presentation">
+        <button
+          type="button"
+          role="tab"
+          class="nav-link"
+          [class.active]="activeTab === 'software'"
+          (click)="onSelectTab('software')"
+        >
+          {{ 'OCS.TAB.SOFTWARE' | translate }}
+        </button>
+      </li>
+    </ul>
+
+    <div class="pt-3">
+      <div *ngIf="isLoading" class="text-muted">{{ 'OCS.DETAIL.LOADING' | translate }}</div>
+
+      <app-ocs-device-info
+        *ngIf="activeTab === 'info' && !isLoading"
+        [device]="device"
+      ></app-ocs-device-info>
+
+      <dx-data-grid
+        *ngIf="activeTab === 'software' && canReadSoftware"
+        [dataSource]="software"
+        [showBorders]="true"
+        [showRowLines]="true"
+        [rowAlternationEnabled]="true"
+        [columnAutoWidth]="true"
+        [noDataText]="'MESSAGES.NO_DATA' | translate"
+      >
+        <!-- Tìm kiếm phía client trên toàn bộ danh mục đã tải -->
+        <dxo-search-panel
+          [visible]="true"
+          [placeholder]="'OCS.DETAIL.SEARCH_SOFTWARE' | translate"
+        ></dxo-search-panel>
+        <dxo-paging [pageSize]="10"></dxo-paging>
+        <dxo-pager
+          [showInfo]="true"
+          [showNavigationButtons]="true"
+          [infoText]="'OCS.DETAIL.PAGINATION_INFO' | translate"
+        ></dxo-pager>
+
+        <dxi-column
+          dataField="name"
+          [caption]="'OCS.DETAIL.SOFTWARE.NAME' | translate"
+        ></dxi-column>
+        <dxi-column
+          dataField="publisher"
+          [caption]="'OCS.DETAIL.SOFTWARE.PUBLISHER' | translate"
+        ></dxi-column>
+        <dxi-column
+          dataField="version"
+          [caption]="'OCS.DETAIL.SOFTWARE.VERSION' | translate"
+        ></dxi-column>
+        <dxi-column
+          dataField="category"
+          [caption]="'OCS.DETAIL.SOFTWARE.CATEGORY' | translate"
+        ></dxi-column>
+      </dx-data-grid>
+    </div>
+  </ng-template>
+</div>
