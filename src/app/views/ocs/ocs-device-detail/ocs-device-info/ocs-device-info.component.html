@@ -1,0 +1,12 @@
+<dl *ngIf="rows.length; else noInfo" class="row mb-0">
+  <ng-container *ngFor="let row of rows">
+    <dt class="col-sm-4 text-muted">{{ row.labelKey | translate }}</dt>
+    <dd class="col-sm-8">
+      {{ row.isTranslationKey ? (row.value | translate) : row.value }}
+    </dd>
+  </ng-container>
+</dl>
+
+<ng-template #noInfo>
+  <p class="text-muted mb-0">{{ 'OCS.DETAIL.NO_INFO' | translate }}</p>
+</ng-template>
