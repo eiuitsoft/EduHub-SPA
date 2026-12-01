@@ -1,5 +1,5 @@
 <app-breadcrumb
-  [title]="deviceName || ('PAGE_TITLE.OCS_DEVICE_DETAIL' | translate)"
+  [title]="device?.device?.name || deviceName || ('PAGE_TITLE.OCS_DEVICE_DETAIL' | translate)"
   [home_title]="'COMMONS.HOME' | translate"
   home_link="/"
 ></app-breadcrumb>

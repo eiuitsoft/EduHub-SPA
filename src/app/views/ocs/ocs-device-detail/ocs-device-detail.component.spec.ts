@@ -14,35 +14,14 @@ import { DevExtremeShareModule } from '@/core/services/shared/devextreme/devextr
 import { TokenService } from '@/core/services/token/token.service';
 import { BreadcrumbComponent } from '@/views/common-pages/components/breadcrumb/breadcrumb.component';
 import { CommonPageModule } from '@/views/common-pages/common-page.module';
+import { makeOcsDeviceInfo } from './ocs-device-info/ocs-device-info.mock';
 import { OcsDeviceInfoComponent } from './ocs-device-info/ocs-device-info.component';
 import { OcsDeviceDetailComponent } from './ocs-device-detail.component';
 
 const DEVICE_NAME = 'PC-LAB1-05';
 
-/** Máy mẫu: mac_address rỗng và asset_tag null để kiểm tra việc ẩn trường. */
-const MOCK_DEVICE = {
-  status: 'success',
-  name: DEVICE_NAME,
-  is_online: true,
-  last_seen: '2026-11-30 08:00:00',
-  ip_address: '10.0.0.5',
-  mac_address: '',
-  os: { name: 'Windows 11', version: '23H2', arch: null },
-  hardware: {
-    manufacturer: 'Dell',
-    model: 'OptiPlex 7090',
-    serial_number: 'SN123',
-    bios_version: '1.2.3',
-    asset_tag: null,
-    cpu: 'Intel i5',
-    cpu_cores: 8,
-    memory_mb: null,
-    memory_gb: 16
-  },
-  user: { user_id: 'nguyen.a', workgroup: null, domain: 'EIU' },
-  last_inventory: '2026-11-29 10:00:00',
-  agent_version: '2.6.0'
-} as OcsDeviceInfo;
+/** Máy mẫu theo shape thật của device_info (giá trị giả); mô tả null để kiểm tra việc ẩn trường. */
+const MOCK_DEVICE: OcsDeviceInfo = makeOcsDeviceInfo();
 
 const MOCK_SOFTWARE: OcsSoftwareList = {
   status: 'success',
@@ -137,7 +116,7 @@ describe('OcsDeviceDetailComponent', () => {
     return buttons.map((button) => button.textContent?.trim() ?? '');
   }
 
-  it('renders info fields from mocked data and hides null or empty ones', () => {
+  it('renders device_info fields and hides null ones', () => {
     setup(['ocs.devices.read'], of(MOCK_DEVICE));
 
     const labels: string[] = Array.from(
@@ -152,13 +131,10 @@ describe('OcsDeviceDetailComponent', () => {
 
     expect(ocsService.getDevice).toHaveBeenCalledWith(DEVICE_NAME);
     expect(values).toContain('10.0.0.5');
-    expect(values).toContain('OCS.STATUS.ONLINE');
     expect(values).toContain('30/11/2026 08:00:00');
-    expect(labels).toContain('OCS.DETAIL.IP_ADDRESS');
-    // mac_address rỗng và asset_tag null phải bị ẩn
-    expect(labels).not.toContain('OCS.DETAIL.MAC_ADDRESS');
-    expect(labels).not.toContain('OCS.DETAIL.ASSET_TAG');
-    expect(labels).not.toContain('OCS.DETAIL.WORKGROUP');
+    expect(labels).toContain('OCS.DETAIL.FIELD.CLIENT_IP');
+    // description null phải bị ẩn
+    expect(labels).not.toContain('COMMONS.DESCRIPTION');
   });
 
   it('hides the Software tab when the user lacks ocs.software.read', async () => {
