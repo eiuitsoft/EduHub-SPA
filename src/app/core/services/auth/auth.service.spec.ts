@@ -54,6 +54,29 @@ describe('AuthService', () => {
 
   afterEach(() => localStorage.clear());
 
+  it('shares one Auth API call between concurrent checks', async () => {
+    const appToken = makeJwt({ userId: 'u1', roles: ['Admin'], exp: futureExp });
+    http.post.and.returnValue(of({ success: true, data: { token: appToken } }));
+
+    const results = await Promise.all([
+      service.isLoggedIn(),
+      service.isLoggedIn(),
+      service.isLoggedIn()
+    ]);
+
+    expect(results).toEqual([true, true, true]);
+    expect(http.post).toHaveBeenCalledTimes(1);
+  });
+
+  it('starts a new check once the previous one has finished', async () => {
+    http.post.and.returnValue(of({ success: false, message: 'denied' }));
+
+    await service.isLoggedIn();
+    await service.isLoggedIn();
+
+    expect(http.post).toHaveBeenCalledTimes(2);
+  });
+
   it('returns false when Keycloak is not logged in', async () => {
     keycloak.isLoggedIn.and.resolveTo(false);
 

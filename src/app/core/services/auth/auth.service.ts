@@ -27,9 +27,24 @@ export class AuthService {
 
   private readonly _alert = inject(AlertService);
 
+  /**
+   * Lần kiểm tra đang chạy dở. Sau khi Keycloak redirect về, router điều hướng nhiều lần liên tiếp
+   * và AuthGuard gọi isLoggedIn() mỗi lần trước khi kịp có cache user_info, nên các lần gọi
+   * đồng thời dùng chung promise này để chỉ gọi Auth API một lần.
+   */
+  private _pendingCheck: Promise<boolean> | null = null;
+
   constructor() {}
 
-  async isLoggedIn(): Promise<boolean> {
+  isLoggedIn(): Promise<boolean> {
+    // Đang có lần kiểm tra chạy dở -> dùng lại (O(1)); xong thì xóa để lần sau kiểm tra lại từ đầu
+    this._pendingCheck ??= this._checkLoggedIn().finally(() => {
+      this._pendingCheck = null;
+    });
+    return this._pendingCheck;
+  }
+
+  private async _checkLoggedIn(): Promise<boolean> {
     const isAuthenticated = await this._keycloakService.isLoggedIn();
     if (!isAuthenticated) return false;
 
