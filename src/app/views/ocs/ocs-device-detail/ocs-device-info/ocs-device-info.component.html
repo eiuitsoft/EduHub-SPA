@@ -1,11 +1,12 @@
-<dl *ngIf="rows.length; else noInfo" class="row mb-0">
-  <ng-container *ngFor="let row of rows">
-    <dt class="col-sm-4 text-muted">{{ row.labelKey | translate }}</dt>
-    <dd class="col-sm-8">
+<!-- Mỗi trường là một ô: label.title (style toàn cục) phía trên, giá trị phía dưới -->
+<div *ngIf="rows.length; else noInfo" class="row">
+  <div *ngFor="let row of rows" class="col-12 col-md-6 col-lg-4 mb-3">
+    <label class="title d-block mb-1">{{ row.labelKey | translate }}</label>
+    <div>
       {{ row.isTranslationKey ? (row.value | translate) : row.value }}
-    </dd>
-  </ng-container>
-</dl>
+    </div>
+  </div>
+</div>
 
 <ng-template #noInfo>
   <p class="text-muted mb-0">{{ 'OCS.DETAIL.NO_INFO' | translate }}</p>

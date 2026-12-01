@@ -37,6 +37,7 @@
     "devextreme-angular": "22.2.5",
     "devextreme-aspnet-data-nojquery": "^2.9.1",
     "dompurify": "^3.4.17",
+    "eiu-app-kit": "1.0.4",
     "keycloak-angular": "^14.4.0",
     "keycloak-js": "^25.0.6",
     "ladda": "^2.0.3",

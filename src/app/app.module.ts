@@ -13,7 +13,12 @@ import { RouterModule, TitleStrategy } from '@angular/router';
 import { PageTitleStrategy } from './core/strategies/page-title.strategy';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { defineCustomElements } from '@profabric/web-components/loader';
+import {
+  EIU_APP_API_BASE_URL,
+  EIU_APP_LAUNCHER_MENU_LOADER
+} from 'eiu-app-kit';
 import { environment } from 'environments/environment';
+import { ProjectService } from './core/services/eiu-app/project/project.service';
 import { KeycloakAngularModule, KeycloakService } from 'keycloak-angular';
 import { NgxSpinnerModule } from 'ngx-spinner';
 import { ToastrModule } from 'ngx-toastr';
@@ -70,6 +75,15 @@ const CLIENT_ID = environment.KEYCLOAK.clientId;
     CommonPageModule
   ],
   providers: [
+    // eiu-app-kit: địa chỉ EIU-App và nguồn danh sách phần mềm cho app launcher trên header
+    { provide: EIU_APP_API_BASE_URL, useValue: environment.API_EIU_APP },
+    {
+      provide: EIU_APP_LAUNCHER_MENU_LOADER,
+      useFactory: (project: ProjectService) => ({
+        loadItems: () => project.getAllProject()
+      }),
+      deps: [ProjectService]
+    },
     KeycloakService,
     {
       provide: APP_INITIALIZER,

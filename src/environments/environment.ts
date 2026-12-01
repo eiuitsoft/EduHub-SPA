@@ -10,6 +10,8 @@ export const environment = {
   API_VERSION: 'v1',
   APP_VERSION: 'develop',
   SSO_URL: 'http://localhost:5002',
+  // EIU-App trung tâm: cung cấp logo phần mềm dùng chung (giống FormFlow)
+  API_EIU_APP: 'http://10.10.53.53:1025',
 
   KEYCLOAK: {
     authority: 'http://10.10.53.53:8080',

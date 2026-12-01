@@ -51,6 +51,9 @@ export class OcsCommandListComponent implements OnInit, OnDestroy {
   commands: OcsCommand[] = [];
   total = 0;
   isLoading = false;
+  // Phân trang client: dùng để tính STT đúng khi chuyển trang
+  pageIndex = 0;
+  pageSize = 25;
   selectedDevice: string = ALL_DEVICES_VALUE;
   deviceOptions: DeviceFilterOption[] = [{ value: ALL_DEVICES_VALUE, isAll: true }];
 

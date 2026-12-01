@@ -1,14 +1,16 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router, convertToParamMap } from '@angular/router';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { TranslateModule } from '@ngx-translate/core';
 import { BehaviorSubject, of, throwError } from 'rxjs';
 import { UserToken } from '@/core/models/user/user-token';
 import { OcsDeviceInfo } from '@/core/models/ocs/ocs-device-info';
 import { OcsSoftwareList } from '@/core/models/ocs/ocs-software-list';
 import { OcsService } from '@/core/services/ocs/ocs.service';
+import { DevExtremeShareModule } from '@/core/services/shared/devextreme/devextreme-share.module';
 import { TokenService } from '@/core/services/token/token.service';
+import { CommonPageModule } from '@/views/common-pages/common-page.module';
 import { OcsDeviceInfoComponent } from './ocs-device-info/ocs-device-info.component';
 import { OcsDeviceDetailComponent } from './ocs-device-detail.component';
 
@@ -90,7 +92,12 @@ describe('OcsDeviceDetailComponent', () => {
 
     TestBed.configureTestingModule({
       declarations: [OcsDeviceDetailComponent, OcsDeviceInfoComponent],
-      imports: [TranslateModule.forRoot()],
+      imports: [
+        TranslateModule.forRoot(),
+        DevExtremeShareModule,
+        CommonPageModule,
+        NoopAnimationsModule
+      ],
       providers: [
         {
           provide: ActivatedRoute,
@@ -103,28 +110,34 @@ describe('OcsDeviceDetailComponent', () => {
         { provide: OcsService, useValue: ocsService },
         { provide: TokenService, useValue: tokenService },
         { provide: Router, useValue: router }
-      ],
-      // DevExtreme (dx-*) không cần render thật trong unit test
-      schemas: [NO_ERRORS_SCHEMA]
+      ]
     });
 
     fixture = TestBed.createComponent(OcsDeviceDetailComponent);
     fixture.detectChanges();
   }
 
-  /** Lấy text của các nút tab (đã trim). */
+  /** Lấy text tiêu đề các tab của dx-tab-panel (đã trim). */
   function tabLabels(): string[] {
-    const tabs: HTMLButtonElement[] = Array.from(
-      fixture.nativeElement.querySelectorAll('button.nav-link')
+    const tabs: HTMLElement[] = Array.from(
+      fixture.nativeElement.querySelectorAll('.dx-tab')
     );
     return tabs.map((tab) => tab.textContent?.trim() ?? '');
+  }
+
+  /** Nhãn nút dx-button: text nằm trong .dx-button-text sau khi render thật. */
+  function buttonLabels(): string[] {
+    const buttons: HTMLElement[] = Array.from(
+      fixture.nativeElement.querySelectorAll('dx-button .dx-button-text')
+    );
+    return buttons.map((button) => button.textContent?.trim() ?? '');
   }
 
   it('renders info fields from mocked data and hides null or empty ones', () => {
     setup(['ocs.devices.read'], of(MOCK_DEVICE));
 
     const labels: string[] = Array.from(
-      fixture.nativeElement.querySelectorAll('dt')
+      fixture.nativeElement.querySelectorAll('label.title')
     ).map((dt: any) => dt.textContent.trim());
     const values: string = fixture.nativeElement.textContent;
 
@@ -138,8 +151,10 @@ describe('OcsDeviceDetailComponent', () => {
     expect(labels).not.toContain('OCS.DETAIL.WORKGROUP');
   });
 
-  it('hides the Software tab when the user lacks ocs.software.read', () => {
+  it('hides the Software tab when the user lacks ocs.software.read', async () => {
     setup(['ocs.devices.read'], of(MOCK_DEVICE));
+    await fixture.whenStable();
+    fixture.detectChanges();
 
     expect(tabLabels()).toEqual(['OCS.TAB.INFO']);
   });
@@ -164,9 +179,8 @@ describe('OcsDeviceDetailComponent', () => {
     const text: string = fixture.nativeElement.textContent;
     expect(text).toContain('OCS.NOT_FOUND');
     expect(fixture.componentInstance.isNotFound).toBeTrue();
-    // dx-button là unknown element trong test: nhãn nằm ở property `text`, không ở textContent
-    const backButton = fixture.nativeElement.querySelector('dx-button') as any;
-    expect(backButton.text).toBe('OCS.BACK_TO_LIST');
+    expect(fixture.nativeElement.querySelector('app-empty-box')).not.toBeNull();
+    expect(buttonLabels()).toEqual(['OCS.BACK_TO_LIST']);
 
     fixture.componentInstance.onBackToList();
     expect(router.navigate).toHaveBeenCalledWith(['/ocs/devices']);
@@ -186,12 +200,21 @@ describe('OcsDeviceDetailComponent', () => {
   it('hides the command history button without ocs.commands.read', () => {
     setup(['ocs.devices.read'], of(MOCK_DEVICE));
 
-    const buttons = Array.from(
-      fixture.nativeElement.querySelectorAll('dx-button')
-    ) as any[];
-    expect(buttons.map((button) => button.text)).not.toContain(
-      'OCS.VIEW_COMMAND_HISTORY'
-    );
+    expect(buttonLabels()).not.toContain('OCS.VIEW_COMMAND_HISTORY');
+  });
+
+  it('shows the command history button with ocs.commands.read inside the card header', () => {
+    setup(['ocs.devices.read', 'ocs.commands.read'], of(MOCK_DEVICE));
+
+    expect(fixture.nativeElement.querySelector('.card-header')?.textContent).toContain(DEVICE_NAME);
+    expect(buttonLabels()).toContain('OCS.VIEW_COMMAND_HISTORY');
+  });
+
+  it('wraps the screen in the EIU card layout with a breadcrumb', () => {
+    setup(['ocs.devices.read'], of(MOCK_DEVICE));
+
+    expect(fixture.nativeElement.querySelector('app-breadcrumb')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.card.card-eiu-primary.card-outline .dx-tabpanel')).not.toBeNull();
   });
 
   it('navigates to command history filtered by device', () => {

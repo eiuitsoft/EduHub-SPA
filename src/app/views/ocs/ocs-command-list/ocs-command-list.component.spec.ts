@@ -6,6 +6,7 @@ import { OcsCommand } from '@/core/models/ocs/ocs-command';
 import { OcsCommandList } from '@/core/models/ocs/ocs-command-list';
 import { OcsDeviceList } from '@/core/models/ocs/ocs-device-list';
 import { OcsService } from '@/core/services/ocs/ocs.service';
+import { CommonPageModule } from '@/views/common-pages/common-page.module';
 import { DevExtremeShareModule } from '@/core/services/shared/devextreme/devextreme-share.module';
 import { OcsCommandListComponent } from './ocs-command-list.component';
 
@@ -27,7 +28,7 @@ describe('OcsCommandListComponent', () => {
     queryParams$ = new BehaviorSubject<ParamMap>(convertToParamMap({}));
 
     await TestBed.configureTestingModule({
-      imports: [DevExtremeShareModule, TranslateModule.forRoot()],
+      imports: [DevExtremeShareModule, CommonPageModule, TranslateModule.forRoot()],
       declarations: [OcsCommandListComponent],
       providers: [
         { provide: OcsService, useValue: ocs },
@@ -60,6 +61,30 @@ describe('OcsCommandListComponent', () => {
     expect(component.commands.length).toBe(2);
     expect(component.total).toBe(2);
     expect(renderedRowCount()).toBe(2);
+  });
+
+  it('renders the status as a badge and dates in a readable format', async () => {
+    createComponent();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const badge = fixture.nativeElement.querySelector('tr.dx-data-row span.badge');
+    expect(badge.classList).toContain('badge-success');
+    expect(badge.textContent.trim()).toBe('COMPLETED');
+    expect(fixture.nativeElement.textContent).toContain('30/11/2026 08:00:00');
+  });
+
+  it('wraps the screen in the EIU card layout with a breadcrumb and refresh button', () => {
+    createComponent();
+
+    const root: HTMLElement = fixture.nativeElement;
+    expect(root.querySelector('app-breadcrumb')).not.toBeNull();
+    expect(root.querySelector('.card.card-eiu-primary.card-outline app-button-refresh')).not.toBeNull();
+
+    // Bấm làm mới tải lại lệnh theo bộ lọc hiện tại
+    ocs.getCommands.calls.reset();
+    component.onRefresh();
+    expect(ocs.getCommands).toHaveBeenCalled();
   });
 
   it('preselects ?device= and loads commands for that device', () => {

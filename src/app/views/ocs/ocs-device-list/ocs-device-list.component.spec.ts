@@ -6,6 +6,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { OcsDeviceList } from '@/core/models/ocs/ocs-device-list';
 import { OcsDevice } from '@/core/models/ocs/ocs-device';
 import { OcsService } from '@/core/services/ocs/ocs.service';
+import { CommonPageModule } from '@/views/common-pages/common-page.module';
 import { DevExtremeShareModule } from '@/core/services/shared/devextreme/devextreme-share.module';
 import { of, throwError } from 'rxjs';
 import { OcsDeviceListComponent } from './ocs-device-list.component';
@@ -53,6 +54,7 @@ describe('OcsDeviceListComponent', () => {
       declarations: [OcsDeviceListComponent],
       imports: [
         DevExtremeShareModule,
+        CommonPageModule,
         TranslateModule.forRoot(),
         RouterTestingModule,
         NoopAnimationsModule
@@ -76,6 +78,22 @@ describe('OcsDeviceListComponent', () => {
 
     const rows = fixture.nativeElement.querySelectorAll('tr.dx-data-row');
     expect(rows.length).toBe(2);
+  });
+
+  it('renders name links, status badges and readable last_seen', async () => {
+    const devices = [makeDevice(1, 'PC-LAB1-01', true), makeDevice(2, 'PC-LAB1-02', false)];
+    ocsService.getDevices.and.returnValue(of(makeList(devices)));
+
+    createComponent();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const root: HTMLElement = fixture.nativeElement;
+    expect(root.querySelector('.card.card-eiu-primary.card-outline app-button-refresh')).not.toBeNull();
+    expect(root.querySelector('tr.dx-data-row a.text-primary')?.textContent?.trim()).toBe('PC-LAB1-01');
+    const badges = Array.from(root.querySelectorAll('tr.dx-data-row span.badge'));
+    expect(badges.map((b) => b.classList.contains('badge-success'))).toEqual([true, false]);
+    expect(root.textContent).toContain('30/11/2026 08:00:00');
   });
 
   it('refresh re-calls getDevices and shows the new data', async () => {

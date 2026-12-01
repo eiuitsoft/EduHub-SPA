@@ -4,23 +4,10 @@ import { takeUntil } from 'rxjs/operators';
 import { OcsDevice } from '@/core/models/ocs/ocs-device';
 import { OcsService } from '@/core/services/ocs/ocs.service';
 
-/** Trạng thái lọc trên màn hình: ALL = không lọc theo online/offline. */
-type StatusFilterKey = 'ALL' | 'ONLINE' | 'OFFLINE';
-
-/**
- * Điều kiện lọc DataGrid theo cột is_online (lọc in-memory phía client).
- * ALL dùng null để không thêm điều kiện nào.
- */
-const STATUS_CONDITIONS: Record<StatusFilterKey, unknown[] | null> = {
-  ALL: null,
-  ONLINE: ['is_online', '=', true],
-  OFFLINE: ['is_online', '=', false]
-};
-
 /**
  * Màn hình danh sách máy OCS.
- * Toàn bộ dữ liệu được tải một lần từ OcsService; tìm kiếm, lọc, sắp xếp và phân trang
- * đều chạy trên client. Không polling: chỉ tải lại khi người dùng bấm Làm mới.
+ * Toàn bộ dữ liệu được tải một lần từ OcsService; tìm kiếm/lọc dùng filter row và header filter
+ * của DataGrid, sắp xếp và phân trang đều chạy trên client. Không polling: chỉ tải lại khi bấm Làm mới.
  */
 @Component({
   selector: 'app-ocs-device-list',
@@ -32,12 +19,6 @@ export class OcsDeviceListComponent implements OnInit, OnDestroy {
   // Hủy mọi subscription khi rời màn hình (EIU-FE-COMP-02)
   private readonly _destroy$ = new Subject<void>();
 
-  readonly statusOptions: ReadonlyArray<{ value: StatusFilterKey; labelKey: string }> = [
-    { value: 'ALL', labelKey: 'OCS.LIST.FILTER_ALL' },
-    { value: 'ONLINE', labelKey: 'OCS.STATUS.ONLINE' },
-    { value: 'OFFLINE', labelKey: 'OCS.STATUS.OFFLINE' }
-  ];
-
   devices: OcsDevice[] = [];
 
   // Số liệu lấy từ phản hồi API, không tự đếm lại từ danh sách đã lọc
@@ -46,11 +27,9 @@ export class OcsDeviceListComponent implements OnInit, OnDestroy {
   offlineCount = 0;
 
   isLoading = false;
-  searchText = '';
-  statusFilter: StatusFilterKey = 'ALL';
-
-  // Biểu thức lọc gắn vào DataGrid; null nghĩa là hiển thị toàn bộ
-  filterValue: unknown[] | null = null;
+  // Phân trang client: dùng để tính STT đúng khi chuyển trang
+  pageIndex = 0;
+  pageSize = 25;
 
   ngOnInit(): void {
     this._loadDevices();
@@ -63,16 +42,6 @@ export class OcsDeviceListComponent implements OnInit, OnDestroy {
 
   onRefresh(): void {
     this._loadDevices();
-  }
-
-  onSearchChanged(text: string): void {
-    this.searchText = text ?? '';
-    this._refreshFilter();
-  }
-
-  onStatusChanged(status: StatusFilterKey): void {
-    this.statusFilter = status;
-    this._refreshFilter();
   }
 
   /** Tải toàn bộ máy một lần. Lỗi đã do ApiInterceptor báo toast; ở đây chỉ đưa grid về trạng thái rỗng. */
@@ -98,29 +67,5 @@ export class OcsDeviceListComponent implements OnInit, OnDestroy {
           this.isLoading = false;
         }
       });
-  }
-
-  /** Dựng biểu thức lọc từ tên (contains) và trạng thái, nối bằng 'and'. Trả về null khi không có điều kiện. */
-  private _refreshFilter(): void {
-    const conditions: unknown[][] = [];
-    const name = this.searchText.trim();
-    if (name) {
-      conditions.push(['name', 'contains', name]);
-    }
-    const statusCondition = STATUS_CONDITIONS[this.statusFilter];
-    if (statusCondition) {
-      conditions.push(statusCondition);
-    }
-
-    if (conditions.length === 0) {
-      this.filterValue = null;
-    } else if (conditions.length === 1) {
-      this.filterValue = conditions[0];
-    } else {
-      // Ví dụ: [cond1, 'and', cond2]
-      this.filterValue = conditions.flatMap((cond, index) =>
-        index === 0 ? [cond] : ['and', cond]
-      );
-    }
   }
 }

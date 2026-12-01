@@ -110,6 +110,7 @@
     "LOADING": "Loading...",
     "MANAGED_BY": "Managed by",
     "NAME": "Name",
+    "PAGINATION_INFO": "Page {0} of {1} ({2} rows)",
     "NOTE": "Note",
     "PROFILE": "Profile",
     "STATUS": "Status",
@@ -160,11 +161,12 @@
     "COMMANDS": {
       "FILTER_DEVICE": "Device",
       "ALL_DEVICES": "All devices",
-      "TOTAL": "Total: {{count}}",
+      "TOTAL": "Latest {{count}} commands",
       "COLUMN": {
         "ID": "ID",
         "DEVICE_NAME": "Device",
         "COMMAND": "Command",
+        "PARAMS": "Parameters",
         "STATUS": "Status",
         "CREATED_AT": "Created at",
         "EXECUTED_AT": "Executed at"

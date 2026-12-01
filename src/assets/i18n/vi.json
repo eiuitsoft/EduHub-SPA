@@ -110,6 +110,7 @@
     "LOADING": "Đang tải...",
     "MANAGED_BY": "Quản lý bởi",
     "NAME": "Tên",
+    "PAGINATION_INFO": "Trang {0} / {1} ({2} dòng)",
     "NOTE": "Lưu ý",
     "PROFILE": "Hồ sơ cá nhân",
     "STATUS": "Trạng thái",
@@ -160,11 +161,12 @@
     "COMMANDS": {
       "FILTER_DEVICE": "Máy",
       "ALL_DEVICES": "Tất cả máy",
-      "TOTAL": "Tổng: {{count}}",
+      "TOTAL": "{{count}} lệnh gần nhất",
       "COLUMN": {
         "ID": "ID",
         "DEVICE_NAME": "Máy",
         "COMMAND": "Lệnh",
+        "PARAMS": "Tham số",
         "STATUS": "Trạng thái",
         "CREATED_AT": "Thời điểm tạo",
         "EXECUTED_AT": "Thời điểm thực thi"

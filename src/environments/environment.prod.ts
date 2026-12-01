@@ -6,6 +6,8 @@ export const environment = {
   API_VERSION: 'v1',
   APP_VERSION: 'v.0.1.0',
   SSO_URL: 'http://localhost:5002',
+  // EIU-App trung tâm qua nginx proxy /api-eiu-app (cần khai báo trong default.conf)
+  API_EIU_APP: 'api-eiu-app',
 
   KEYCLOAK: {
     authority: 'http://10.10.53.53:8080',

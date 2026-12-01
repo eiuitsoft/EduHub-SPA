@@ -1,10 +1,7 @@
-<ul class="navbar-nav">
-  <li class="nav-item">
-    <a class="nav-link" role="button" (click)="onToggleMenuSidebar()">
-      <i class="fas fa-bars"></i>
-    </a>
-  </li>
-</ul>
+<!-- Nút thu gọn sidebar + menu các phần mềm EIU (eiu-app-kit, giống FormFlow) -->
+<app-eiu-app-launcher
+  (sidebarToggle)="onToggleMenuSidebar()"
+></app-eiu-app-launcher>
 
 <ul class="navbar-nav ml-auto">
   <app-language></app-language>

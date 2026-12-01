@@ -20,6 +20,12 @@ import { hasPermission } from '@/core/utils/user-role.util';
 /** Hai tab của màn hình chi tiết máy. */
 type OcsDeviceDetailTab = 'info' | 'software';
 
+/** Một tab của dx-tab-panel: key định danh tab, titleKey là khóa i18n của tiêu đề. */
+interface OcsDeviceDetailTabItem {
+  key: OcsDeviceDetailTab;
+  titleKey: string;
+}
+
 /**
  * Màn hình chi tiết máy OCS: đọc :name từ route, hiển thị tab Thông tin và Phần mềm.
  * Phần mềm chỉ tải khi mở tab lần đầu và user có quyền ocs.software.read.
@@ -49,7 +55,13 @@ export class OcsDeviceDetailComponent implements OnInit, OnDestroy {
   canReadSoftware = false;
   canViewCommands = false;
 
+  /** Danh sách tab; tab Phần mềm chỉ có khi user có quyền ocs.software.read. */
+  tabItems: OcsDeviceDetailTabItem[] = [];
+
   software: OcsSoftwareItem[] = [];
+  // Phân trang client của grid phần mềm: dùng để tính STT
+  softwarePageIndex = 0;
+  softwarePageSize = 10;
   isSoftwareLoading = false;
   private _isSoftwareLoaded = false;
 
@@ -57,6 +69,12 @@ export class OcsDeviceDetailComponent implements OnInit, OnDestroy {
     const user = this._tokenService.userToken;
     this.canReadSoftware = hasPermission(user, OcsPermissionConst.SOFTWARE_READ);
     this.canViewCommands = hasPermission(user, OcsPermissionConst.COMMANDS_READ);
+    this.tabItems = [
+      { key: 'info', titleKey: 'OCS.TAB.INFO' },
+      ...(this.canReadSoftware
+        ? [{ key: 'software', titleKey: 'OCS.TAB.SOFTWARE' } as OcsDeviceDetailTabItem]
+        : [])
+    ];
 
     // Mỗi lần :name đổi (chuyển sang máy khác) sẽ tải lại thông tin máy
     this._route.paramMap
@@ -83,6 +101,13 @@ export class OcsDeviceDetailComponent implements OnInit, OnDestroy {
     }
   }
 
+  /** Sự kiện đổi tab của dx-tab-panel; bỏ qua khi không có tab được chọn. */
+  onTabChanged(tab: OcsDeviceDetailTab | undefined): void {
+    if (tab) {
+      this.onSelectTab(tab);
+    }
+  }
+
   /** Mở lịch sử lệnh đã lọc theo máy hiện tại. */
   onViewCommandHistory(): void {
     this._router.navigate(['/ocs/commands'], {
@@ -101,6 +126,7 @@ export class OcsDeviceDetailComponent implements OnInit, OnDestroy {
     this.isNotFound = false;
     this.activeTab = 'info';
     this.software = [];
+    this.softwarePageIndex = 0;
     this.isSoftwareLoading = false;
     this._isSoftwareLoaded = false;
   }

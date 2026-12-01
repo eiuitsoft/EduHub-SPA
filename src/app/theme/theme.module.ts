@@ -7,6 +7,7 @@ import { RouterModule } from '@angular/router';
 import { ProfabricComponentsModule } from '@profabric/angular-components';
 import { StoreModule } from '@ngrx/store';
 import { TranslateModule } from '@ngx-translate/core';
+import { EiuAppLauncherModule, EiuSidebarSharedModule } from 'eiu-app-kit';
 import { FooterComponent } from './components/footer/footer.component';
 import { HeaderComponent } from './components/header/header.component';
 import { LanguageComponent } from './components/header/language/language.component';
@@ -27,7 +28,9 @@ import { uiReducer } from './store/ui/reducer';
     ReactiveFormsModule,
     StoreModule.forRoot({ auth: authReducer, ui: uiReducer }),
     ProfabricComponentsModule,
-    TranslateModule
+    TranslateModule,
+    EiuSidebarSharedModule,
+    EiuAppLauncherModule
   ],
   declarations: [
     HeaderComponent,

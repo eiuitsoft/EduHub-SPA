@@ -1,11 +1,10 @@
-<a class="brand-link" [routerLink]="['/']">
-  <img
-    src="assets/img/logo/Logo-White.png"
-    alt="EduHub"
-    class="brand-image"
-  />
-  <span class="brand-text font-weight-light">EduHub</span>
-</a>
+<!-- Logo lấy từ EIU-App trung tâm (dùng chung với FormFlow); lỗi API thì giữ logo tĩnh -->
+<app-eiu-sidebar-logo
+  [imageUrl]="urlImageLogo"
+  alt="EduHub"
+  text="EduHub"
+  homeLink="/"
+></app-eiu-sidebar-logo>
 
 <div class="sidebar">
   <nav class="mt-2">

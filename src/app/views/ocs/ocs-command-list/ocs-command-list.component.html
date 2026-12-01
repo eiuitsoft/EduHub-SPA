@@ -1,80 +1,144 @@
-<div class="content-header p-3">
-  <!-- Thanh công cụ: bộ lọc máy (đồng bộ ?device=) và nút làm mới, không polling -->
-  <div class="d-flex flex-wrap justify-content-between align-items-end mb-3">
-    <div class="d-flex flex-wrap align-items-end gap-2">
-      <dx-select-box
-        [dataSource]="deviceOptions"
-        valueExpr="value"
-        [displayExpr]="getDeviceOptionLabel"
-        [value]="selectedDevice"
-        [searchEnabled]="true"
-        [width]="320"
-        [label]="'OCS.COMMANDS.FILTER_DEVICE' | translate"
-        labelMode="static"
-        (onValueChanged)="onDeviceFilterChange($event.value)"
-      ></dx-select-box>
-      <dx-button
-        icon="refresh"
-        stylingMode="outlined"
-        [text]="'OCS.REFRESH' | translate"
-        [disabled]="isLoading"
-        (onClick)="onRefresh()"
-      ></dx-button>
-    </div>
-    <div class="text-muted">
-      {{ 'OCS.COMMANDS.TOTAL' | translate: { count: total } }}
+<app-breadcrumb
+  title="{{ 'MENU.OCS_COMMANDS' | translate }}"
+  home_title="{{ 'COMMONS.HOME' | translate }}"
+  home_link="/"
+></app-breadcrumb>
+<section class="content">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="card card-eiu-primary card-outline">
+          <div class="card-header">
+            <!-- Làm mới thủ công, không polling -->
+            <div class="d-flex justify-content-end align-items-center">
+              <app-button-refresh
+                buttonClass="mr-2"
+                (refresh)="onRefresh()"
+              ></app-button-refresh>
+            </div>
+          </div>
+          <div class="card-body pt-0">
+            <!-- Bộ lọc máy (đồng bộ ?device=) và tổng số lệnh -->
+            <div class="d-flex flex-wrap justify-content-between align-items-end my-2">
+              <dx-select-box
+                class="mr-2 mb-2"
+                [dataSource]="deviceOptions"
+                valueExpr="value"
+                [displayExpr]="getDeviceOptionLabel"
+                [value]="selectedDevice"
+                [searchEnabled]="true"
+                [width]="320"
+                [label]="'OCS.COMMANDS.FILTER_DEVICE' | translate"
+                labelMode="static"
+                (onValueChanged)="onDeviceFilterChange($event.value)"
+              ></dx-select-box>
+              <div class="text-muted mb-2">
+                {{ 'OCS.COMMANDS.TOTAL' | translate: { count: total } }}
+              </div>
+            </div>
+
+            <dx-data-grid
+              [dataSource]="commands"
+              keyExpr="id"
+              [showBorders]="true"
+              [showRowLines]="true"
+              [showColumnLines]="true"
+              [rowAlternationEnabled]="true"
+              [allowColumnResizing]="true"
+              [focusedRowEnabled]="true"
+              [repaintChangesOnly]="true"
+              [columnAutoWidth]="true"
+              [errorRowEnabled]="false"
+              [wordWrapEnabled]="true"
+              [noDataText]="(isLoading ? 'COMMONS.LOADING' : 'MESSAGES.NO_DATA') | translate"
+            >
+              <dxo-selection mode="single"></dxo-selection>
+              <dxo-filter-row [visible]="true"></dxo-filter-row>
+              <dxo-header-filter [visible]="true"></dxo-header-filter>
+              <!-- Sắp xếp và phân trang phía client; mặc định mới nhất lên đầu -->
+              <dxo-paging [(pageIndex)]="pageIndex" [(pageSize)]="pageSize"></dxo-paging>
+              <dxo-pager
+                [showPageSizeSelector]="true"
+                [allowedPageSizes]="[10, 25, 50]"
+                [showNavigationButtons]="true"
+                [showInfo]="true"
+                [infoText]="'COMMONS.PAGINATION_INFO' | translate"
+              ></dxo-pager>
+
+              <dxi-column
+                caption="#"
+                cellTemplate="sttTemplate"
+                [width]="60"
+                alignment="center"
+                [allowSorting]="false"
+                [allowFiltering]="false"
+                [allowHeaderFiltering]="false"
+              ></dxi-column>
+              <div *dxTemplate="let cell of 'sttTemplate'">
+                {{ pageIndex * pageSize + cell.rowIndex + 1 }}
+              </div>
+
+              <dxi-column
+                dataField="id"
+                [caption]="'OCS.COMMANDS.COLUMN.ID' | translate"
+                [width]="80"
+                alignment="center"
+              ></dxi-column>
+              <dxi-column
+                dataField="device_name"
+                [caption]="'OCS.COMMANDS.COLUMN.DEVICE_NAME' | translate"
+                [width]="180"
+              ></dxi-column>
+              <dxi-column
+                dataField="command"
+                [caption]="'OCS.COMMANDS.COLUMN.COMMAND' | translate"
+                [width]="180"
+              ></dxi-column>
+              <!-- Tham số của lệnh, ví dụ launch_app -> tên ứng dụng được mở (msedge.exe) -->
+              <dxi-column
+                dataField="params"
+                [caption]="'OCS.COMMANDS.COLUMN.PARAMS' | translate"
+              ></dxi-column>
+              <!-- Trạng thái lệnh: COMPLETED xanh, PENDING vàng, còn lại xám -->
+              <dxi-column
+                dataField="status"
+                [caption]="'OCS.COMMANDS.COLUMN.STATUS' | translate"
+                cellTemplate="statusTemplate"
+                [width]="140"
+                alignment="center"
+              ></dxi-column>
+              <div *dxTemplate="let cell of 'statusTemplate'">
+                <span
+                  class="badge"
+                  [ngClass]="{
+                    'badge-success': cell.data.status === 'COMPLETED',
+                    'badge-warning': cell.data.status === 'PENDING',
+                    'badge-secondary': cell.data.status !== 'COMPLETED' && cell.data.status !== 'PENDING'
+                  }"
+                >{{ cell.data.status }}</span>
+              </div>
+              <!-- API trả chuỗi "YYYY-MM-DD HH:mm:ss"; DevExtreme parse rồi hiển thị theo format -->
+              <dxi-column
+                dataField="created_at"
+                dataType="datetime"
+                format="dd/MM/yyyy HH:mm:ss"
+                [caption]="'OCS.COMMANDS.COLUMN.CREATED_AT' | translate"
+                sortOrder="desc"
+                [width]="180"
+                [allowHeaderFiltering]="false"
+              ></dxi-column>
+              <dxi-column
+                dataField="executed_at"
+                dataType="datetime"
+                format="dd/MM/yyyy HH:mm:ss"
+                [caption]="'OCS.COMMANDS.COLUMN.EXECUTED_AT' | translate"
+                [width]="180"
+                [allowHeaderFiltering]="false"
+              ></dxi-column>
+            </dx-data-grid>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
-
-  <dx-data-grid
-    [dataSource]="commands"
-    keyExpr="id"
-    [showBorders]="true"
-    [showRowLines]="true"
-    [showColumnLines]="true"
-    [rowAlternationEnabled]="true"
-    [allowColumnResizing]="true"
-    [columnAutoWidth]="true"
-    [noDataText]="'MESSAGES.NO_DATA' | translate"
-  >
-    <!-- Sắp xếp và phân trang phía client; mặc định mới nhất lên đầu -->
-    <dxo-paging [pageSize]="25"></dxo-paging>
-    <dxo-pager
-      [showPageSizeSelector]="true"
-      [allowedPageSizes]="[10, 25, 50]"
-      [showInfo]="true"
-    ></dxo-pager>
-
-    <dxi-column
-      dataField="id"
-      [caption]="'OCS.COMMANDS.COLUMN.ID' | translate"
-      [width]="80"
-      alignment="center"
-    ></dxi-column>
-    <dxi-column
-      dataField="device_name"
-      [caption]="'OCS.COMMANDS.COLUMN.DEVICE_NAME' | translate"
-    ></dxi-column>
-    <dxi-column
-      dataField="command"
-      [caption]="'OCS.COMMANDS.COLUMN.COMMAND' | translate"
-    ></dxi-column>
-    <dxi-column
-      dataField="status"
-      [caption]="'OCS.COMMANDS.COLUMN.STATUS' | translate"
-      [width]="140"
-      alignment="center"
-    ></dxi-column>
-    <dxi-column
-      dataField="created_at"
-      [caption]="'OCS.COMMANDS.COLUMN.CREATED_AT' | translate"
-      sortOrder="desc"
-      [width]="180"
-    ></dxi-column>
-    <dxi-column
-      dataField="executed_at"
-      [caption]="'OCS.COMMANDS.COLUMN.EXECUTED_AT' | translate"
-      [width]="180"
-    ></dxi-column>
-  </dx-data-grid>
-</div>
+</section>
