@@ -8,8 +8,7 @@ import {
 } from '@angular/router';
 import { KeycloakService } from 'keycloak-angular';
 import { AuthService } from '../services/auth/auth.service';
-import { TokenService } from '../services/token/token.service';
-import { hasUsableAccess } from '../utils/user-role.util';
+import { clearSessionLocalStorage } from '../utils/helper';
 
 @Injectable({
   providedIn: 'root'
@@ -17,7 +16,6 @@ import { hasUsableAccess } from '../utils/user-role.util';
 export class AuthGuard implements CanActivate {
   private readonly _keycloakService = inject(KeycloakService);
   private readonly _authService = inject(AuthService);
-  private readonly _tokenService = inject(TokenService);
   private readonly _router = inject(Router);
 
   async canActivate(
@@ -26,14 +24,21 @@ export class AuthGuard implements CanActivate {
   ): Promise<boolean | UrlTree> {
     const isAuthenticated = await this._authService.isLoggedIn();
 
-    // 1. Đã đăng nhập: cần có ít nhất một role ứng dụng hoặc permission
+    // 1. Guard Clause: Đã đăng nhập hợp lệ -> Cho qua
     if (isAuthenticated) {
-      return hasUsableAccess(this._tokenService.userToken)
-        ? true
-        : this._router.createUrlTree(['/access-denied']);
+      return true;
     }
 
-    // 2. Chưa đăng nhập -> Build callback URI cho Hash Location và gọi Keycloak
+    const isKeycloakLoggedIn = await this._keycloakService.isLoggedIn();
+
+    // 2. Có phiên Keycloak nhưng Backend/AuthService từ chối -> Báo lỗi quyền
+    if (isKeycloakLoggedIn) {
+      clearSessionLocalStorage();
+
+      // Trả về UrlTree để Angular hủy luồng route hiện tại và điều hướng SPA, không reload trang
+      return this._router.createUrlTree(['/access-denied']);
+    }
+
     const location = window?.location;
     const basePath = location?.pathname.endsWith('/')
       ? location?.pathname

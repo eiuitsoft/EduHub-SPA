@@ -3,6 +3,8 @@ export const environment = {
 
   // Relative paths are proxied by nginx (see default.conf)
   API_URL: 'api',
+  // API xác thực người dùng theo dự án, qua nginx proxy /api-auth (cần khai báo trong default.conf)
+  API_AUTH: 'api-auth',
   API_VERSION: 'v1',
   APP_VERSION: 'v.0.1.0',
   SSO_URL: 'http://localhost:5002',

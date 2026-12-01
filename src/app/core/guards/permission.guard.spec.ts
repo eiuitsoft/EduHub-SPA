@@ -90,7 +90,7 @@ describe('PermissionGuard', () => {
       roles: [],
       permissions: [],
       ...partial
-    };
+    } as UserToken;
   }
 
   /** Route snapshot tối thiểu chỉ có data.permissions. */

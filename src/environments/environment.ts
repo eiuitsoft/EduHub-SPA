@@ -7,6 +7,7 @@ export const environment = {
 
   // EduHub-API (dev, https)
   API_URL: 'https://localhost:7193/api',
+  API_AUTH: 'http://10.10.53.53:1031',
   API_VERSION: 'v1',
   APP_VERSION: 'develop',
   SSO_URL: 'http://localhost:5002',

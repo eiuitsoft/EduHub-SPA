@@ -28,7 +28,7 @@ describe('MenuItemComponent.showMenu', () => {
       roles: [],
       permissions: [],
       ...user
-    };
+    } as UserToken;
     const fixture: ComponentFixture<MenuItemComponent> =
       TestBed.createComponent(MenuItemComponent);
     fixture.componentInstance.menuItem = menuItem;

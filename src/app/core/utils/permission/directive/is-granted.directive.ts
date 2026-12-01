@@ -19,7 +19,7 @@ export class IsGrantedDirective {
   @Input() set appIsGranted(permission: string) {
     this._viewContainer.clear();
 
-    // Quyền lấy từ user dựng từ claims Keycloak (Admin = toàn quyền, hỗ trợ wildcard)
+    // Quyền lấy từ app token (Admin = toàn quyền, hỗ trợ wildcard)
     if (hasPermission(this._tokenService.userToken, permission)) {
       this._viewContainer.createEmbeddedView(this._templateRef);
     }

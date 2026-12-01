@@ -1,32 +1,25 @@
 import {
-  buildUserFromClaims,
-  extractRolesFromClaims,
+  hasAnyRole,
   hasPermission,
-  hasUsableAccess,
-  isSuperAdminUser,
-  normalizePermissions
+  normalizePermissions,
+  parseUserRoles
 } from './user-role.util';
 
 describe('user-role.util', () => {
-  describe('extractRolesFromClaims', () => {
-    it('reads the role claim array', () => {
-      const claims = {
-        role: ['Admin', 'offline_access', 'Admin']
-      };
-      expect(extractRolesFromClaims(claims)).toEqual([
-        'Admin',
-        'offline_access'
+  describe('parseUserRoles / hasAnyRole', () => {
+    it('dedupes the roles array and falls back to the single role', () => {
+      expect(parseUserRoles({ role: '', roles: ['Admin', 'Admin'] })).toEqual([
+        'Admin'
       ]);
+      expect(parseUserRoles({ role: 'Staff', roles: [] })).toEqual(['Staff']);
+      expect(parseUserRoles(null)).toEqual([]);
     });
 
-    it('accepts a single string and a JSON array string', () => {
-      expect(extractRolesFromClaims({ role: 'Staff' })).toEqual(['Staff']);
-      expect(extractRolesFromClaims({ role: '["A","B"]' })).toEqual(['A', 'B']);
-    });
-
-    it('returns empty for missing claims', () => {
-      expect(extractRolesFromClaims({})).toEqual([]);
-      expect(extractRolesFromClaims(null)).toEqual([]);
+    it('matches any allowed role and allows when none are required', () => {
+      const user = { role: '', roles: ['Staff'] };
+      expect(hasAnyRole(user, ['Admin', 'Staff'])).toBeTrue();
+      expect(hasAnyRole(user, ['Admin'])).toBeFalse();
+      expect(hasAnyRole(user, undefined)).toBeTrue();
     });
   });
 
@@ -54,6 +47,7 @@ describe('user-role.util', () => {
 
   describe('hasPermission', () => {
     const user = (permissions: unknown, roles: string[] = []) => ({
+      role: '',
       roles,
       permissions: normalizePermissions(permissions)
     });
@@ -97,49 +91,6 @@ describe('user-role.util', () => {
       ]) {
         expect(hasPermission(user(raw), 'ocs.devices.read')).toBeTrue();
       }
-    });
-  });
-
-  describe('buildUserFromClaims', () => {
-    it('maps sub, name, email, roles and permissions', () => {
-      const user = buildUserFromClaims({
-        sub: 'u1',
-        name: 'Jane Doe',
-        preferred_username: 'jane',
-        email: 'jane@eiu.edu.vn',
-        role: ['Admin'],
-        permissions: 'ocs.*'
-      });
-      expect(user).toEqual({
-        userId: 'u1',
-        fullName: 'Jane Doe',
-        email: 'jane@eiu.edu.vn',
-        picture: '',
-        roles: ['Admin'],
-        permissions: ['ocs.*']
-      });
-    });
-
-    it('returns undefined without sub', () => {
-      expect(buildUserFromClaims({})).toBeUndefined();
-    });
-  });
-
-  describe('access helpers', () => {
-    it('hasUsableAccess ignores built-in Keycloak roles', () => {
-      expect(
-        hasUsableAccess({
-          roles: ['offline_access', 'uma_authorization', 'default-roles-eiu'],
-          permissions: []
-        })
-      ).toBeFalse();
-      expect(hasUsableAccess({ roles: ['Admin'], permissions: [] })).toBeTrue();
-      expect(hasUsableAccess({ roles: [], permissions: ['ocs.*'] })).toBeTrue();
-    });
-
-    it('isSuperAdminUser only matches SuperAdmin spellings', () => {
-      expect(isSuperAdminUser({ roles: ['SupperAdmin'] })).toBeTrue();
-      expect(isSuperAdminUser({ roles: ['Admin'] })).toBeFalse();
     });
   });
 });

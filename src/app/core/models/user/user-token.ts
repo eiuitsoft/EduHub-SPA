@@ -1,23 +1,56 @@
-/** Current user derived from the Keycloak access token (no backend call). */
+import { DepartmentManagerInfo } from './department-manager-info';
+
 export interface UserToken {
-  userId: string;
+  id: string;
   fullName: string;
-  email: string;
+  phoneNumber: string;
+  given_name: string;
+  unique_name: string;
+  family_name: string;
   picture: string;
-  /** Role names from the `role` claim. */
+  avatar: string;
+  email: string;
+  iat: string;
+  jti: string;
+  userId: string;
+  role: string;
   roles: string[];
-  /** Permission codes from the `permissions` claim (e.g. `ocs.devices.read`, `ocs.*`). */
-  permissions: string[];
+  /** Mã quyền chức năng (vd `ocs.devices.read`, `ocs.*`) nếu app token có cấp; FormFlow không có trường này. */
+  permissions?: string[];
+  departmentId: string;
+  departmentName_VI: string;
+  departmentName_EN: string;
+  departmentCode: string;
+  departmentManagerInfo?: DepartmentManagerInfo;
 }
 
-/** Subset of Keycloak access token claims used by the SPA. */
-export interface KeycloakClaims {
-  sub?: string;
-  name?: string;
-  preferred_username?: string;
-  email?: string;
-  picture?: string;
-  role?: unknown;
-  permissions?: unknown;
-  [key: string]: unknown;
+export interface KeycloakTokenModel {
+  acr: string;
+  allowed_origins: string[];
+  aud: string[];
+  auth_time: number;
+  azp: string;
+  email: string;
+  email_verified: boolean;
+  exp: number;
+  family_name: string;
+  given_name: string;
+  iat: number;
+  iss: string;
+  jti: string;
+  name: string;
+  preferred_username: string;
+  realm_access: {
+    roles: string[];
+  };
+  resource_access: {
+    [key: string]: {
+      roles: string[];
+    };
+  };
+  scope: string;
+  sid: string;
+  sub: string;
+  typ: string;
+  user_id: string;
 }
