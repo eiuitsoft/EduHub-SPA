@@ -8,7 +8,17 @@
     "test": "ng test",
     "lint": "ng lint",
     "update": "ng update --force @angular/cli @angular/core",
-    "postinstall": "ngcc"
+    "postinstall": "ngcc",
+    "docker:menu": "node docker-menu.js",
+    "docker:build:dev": "npm run build && cross-env NODE_ENV=dev docker-compose --env-file env/.env.dev build",
+    "docker:push:dev": "docker-compose --env-file env/.env.dev push",
+    "docker:deploy:dev": "npm run docker:build:dev && npm run docker:push:dev",
+    "docker:build:uat": "npm run build && cross-env NODE_ENV=uat docker-compose --env-file env/.env.uat build",
+    "docker:push:uat": "docker-compose --env-file env/.env.uat push",
+    "docker:deploy:uat": "npm run docker:build:uat && npm run docker:push:uat",
+    "docker:build:prod": "npm run build && cross-env NODE_ENV=prod docker-compose --env-file env/.env.prod build",
+    "docker:push:prod": "docker-compose --env-file env/.env.prod push",
+    "docker:deploy:prod": "npm run docker:build:prod && npm run docker:push:prod"
   },
   "dependencies": {
     "@angular/animations": "^15.2.8",
@@ -64,6 +74,7 @@
     "@typescript-eslint/eslint-plugin": "5.36.1",
     "@typescript-eslint/parser": "5.36.1",
     "admin-lte": "3.2.0",
+    "cross-env": "^10.1.0",
     "dotenv": "^17.4.2",
     "eslint": "8.23.0",
     "fs-web": "1.0.1",

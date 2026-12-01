@@ -1,0 +1,28 @@
+#SERVICES
+services:
+  eduhub-spa:
+    hostname: eduhub-spa
+    container_name: eduhub-spa
+    image: itsofteiu/eduhub-spa:${APP_VERSION}
+    build: .
+
+    environment:
+      TZ: Asia/Ho_Chi_Minh
+      APP_API_URL: ${APP_API_URL}
+      APP_API_EIU_APP: ${APP_API_EIU_APP}
+      APP_KEYCLOAK_AUTHORITY: ${APP_KEYCLOAK_AUTHORITY}
+      APP_KEYCLOAK_CLIENT_ID: ${APP_KEYCLOAK_CLIENT_ID}
+      APP_KEYCLOAK_REALM: ${APP_KEYCLOAK_REALM}
+      APP_API_VERSION: ${APP_API_VERSION}
+
+    restart: always
+    platform: linux/amd64
+    networks:
+      - web-net
+    ports:
+      - 1028:80
+
+#NETWORK
+networks:
+  web-net:
+    external: true
