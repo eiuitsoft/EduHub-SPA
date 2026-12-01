@@ -4,7 +4,21 @@ import {
   Input,
   OnChanges
 } from '@angular/core';
+import { format, isValid, parse } from 'date-fns';
 import { OcsDeviceInfo } from '@/core/models/ocs/ocs-device-info';
+
+/** API trả thời gian dạng "YYYY-MM-DD HH:mm:ss"; hiển thị cùng định dạng với các grid. */
+const OCS_API_DATE_FORMAT = 'yyyy-MM-dd HH:mm:ss';
+const OCS_DISPLAY_DATE_FORMAT = 'dd/MM/yyyy HH:mm:ss';
+
+/** Đổi chuỗi thời gian của API sang dd/MM/yyyy HH:mm:ss; không parse được thì giữ nguyên để không mất dữ liệu. */
+function formatOcsDate(value: string | null | undefined): string | undefined {
+  if (!value) {
+    return undefined;
+  }
+  const parsed = parse(value, OCS_API_DATE_FORMAT, new Date());
+  return isValid(parsed) ? format(parsed, OCS_DISPLAY_DATE_FORMAT) : value;
+}
 
 /** Một dòng đã sẵn sàng hiển thị: khóa nhãn i18n và giá trị dạng chuỗi. */
 interface OcsDeviceInfoRow {
@@ -26,9 +40,9 @@ interface OcsDeviceInfoField {
  * Không thêm trường ngoài model (disk, NIC...) cho tới khi có response thật.
  */
 const INFO_FIELDS: readonly OcsDeviceInfoField[] = [
-  { labelKey: 'OCS.DETAIL.NAME', read: (d) => d.name },
+  { labelKey: 'COMMONS.NAME', read: (d) => d.name },
   {
-    labelKey: 'OCS.DETAIL.STATUS',
+    labelKey: 'COMMONS.STATUS',
     read: (d) =>
       d.is_online === undefined || d.is_online === null
         ? undefined
@@ -37,7 +51,7 @@ const INFO_FIELDS: readonly OcsDeviceInfoField[] = [
         : 'OCS.STATUS.OFFLINE',
     isTranslationKey: true
   },
-  { labelKey: 'OCS.DETAIL.LAST_SEEN', read: (d) => d.last_seen },
+  { labelKey: 'OCS.DETAIL.LAST_SEEN', read: (d) => formatOcsDate(d.last_seen) },
   { labelKey: 'OCS.DETAIL.IP_ADDRESS', read: (d) => d.ip_address },
   { labelKey: 'OCS.DETAIL.MAC_ADDRESS', read: (d) => d.mac_address },
   { labelKey: 'OCS.DETAIL.OS_NAME', read: (d) => d.os?.name },
@@ -54,7 +68,7 @@ const INFO_FIELDS: readonly OcsDeviceInfoField[] = [
   { labelKey: 'OCS.DETAIL.USER_ID', read: (d) => d.user?.user_id },
   { labelKey: 'OCS.DETAIL.WORKGROUP', read: (d) => d.user?.workgroup },
   { labelKey: 'OCS.DETAIL.DOMAIN', read: (d) => d.user?.domain },
-  { labelKey: 'OCS.DETAIL.LAST_INVENTORY', read: (d) => d.last_inventory },
+  { labelKey: 'OCS.DETAIL.LAST_INVENTORY', read: (d) => formatOcsDate(d.last_inventory) },
   { labelKey: 'OCS.DETAIL.AGENT_VERSION', read: (d) => d.agent_version }
 ];
 

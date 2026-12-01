@@ -9,37 +9,47 @@
       <div class="col-md-12">
         <div class="card card-eiu-primary card-outline">
           <div class="card-header">
-            <!-- Làm mới thủ công, không polling -->
-            <div class="d-flex justify-content-end align-items-center">
-              <app-button-refresh
-                buttonClass="mr-2"
-                (refresh)="onRefresh()"
-              ></app-button-refresh>
+            <div class="row">
+              <!-- Bộ lọc máy (đồng bộ ?device=); xóa lựa chọn = tất cả máy -->
+              <div class="col-md-4">
+                <div class="form-group mb-0">
+                  <dx-select-box
+                    stylingMode="outlined"
+                    [dataSource]="deviceOptions"
+                    valueExpr="name"
+                    displayExpr="name"
+                    [value]="selectedDevice"
+                    [searchEnabled]="true"
+                    [searchExpr]="['name']"
+                    validationMessagePosition="bottom"
+                    placeholder="{{ 'OCS.COMMANDS.SELECT_DEVICE' | translate }}"
+                    [showClearButton]="true"
+                    (onValueChanged)="onDeviceFilterChange($event.value)"
+                  ></dx-select-box>
+                </div>
+              </div>
+              <!-- Làm mới thủ công, không polling -->
+              <div class="col-md-8 d-flex justify-content-end align-items-center">
+                <app-button-column-chooser
+                  buttonClass="mr-2"
+                  [dataGrid]="dataGrid"
+                ></app-button-column-chooser>
+
+                <app-button-refresh
+                  buttonClass="mr-2"
+                  (refresh)="onRefresh()"
+                ></app-button-refresh>
+              </div>
             </div>
           </div>
           <div class="card-body pt-0">
-            <!-- Bộ lọc máy (đồng bộ ?device=) và tổng số lệnh -->
-            <div class="d-flex flex-wrap justify-content-between align-items-end my-2">
-              <dx-select-box
-                class="mr-2 mb-2"
-                [dataSource]="deviceOptions"
-                valueExpr="value"
-                [displayExpr]="getDeviceOptionLabel"
-                [value]="selectedDevice"
-                [searchEnabled]="true"
-                [width]="320"
-                [label]="'OCS.COMMANDS.FILTER_DEVICE' | translate"
-                labelMode="static"
-                (onValueChanged)="onDeviceFilterChange($event.value)"
-              ></dx-select-box>
-              <div class="text-muted mb-2">
-                {{ 'OCS.COMMANDS.TOTAL' | translate: { count: total } }}
-              </div>
-            </div>
-
             <dx-data-grid
-              [dataSource]="commands"
+              #dataGrid
               keyExpr="id"
+              appGridListEnhancements
+              [preserveToolbar]="true"
+              columnResizingMode="widget"
+              [dataSource]="commands"
               [showBorders]="true"
               [showRowLines]="true"
               [showColumnLines]="true"
@@ -50,33 +60,25 @@
               [columnAutoWidth]="true"
               [errorRowEnabled]="false"
               [wordWrapEnabled]="true"
-              [noDataText]="(isLoading ? 'COMMONS.LOADING' : 'MESSAGES.NO_DATA') | translate"
+              [noDataText]="'MESSAGES.NO_DATA' | translate"
             >
               <dxo-selection mode="single"></dxo-selection>
-              <dxo-filter-row [visible]="true"></dxo-filter-row>
               <dxo-header-filter [visible]="true"></dxo-header-filter>
+              <dxo-filter-row [visible]="true"></dxo-filter-row>
+              <dxo-load-panel [enabled]="isLoading"></dxo-load-panel>
               <!-- Sắp xếp và phân trang phía client; mặc định mới nhất lên đầu -->
-              <dxo-paging [(pageIndex)]="pageIndex" [(pageSize)]="pageSize"></dxo-paging>
+              <dxo-paging [pageSize]="10"></dxo-paging>
               <dxo-pager
                 [showPageSizeSelector]="true"
-                [allowedPageSizes]="[10, 25, 50]"
+                [allowedPageSizes]="[5, 10, 50, 100]"
                 [showNavigationButtons]="true"
                 [showInfo]="true"
                 [infoText]="'COMMONS.PAGINATION_INFO' | translate"
               ></dxo-pager>
 
-              <dxi-column
-                caption="#"
-                cellTemplate="sttTemplate"
-                [width]="60"
-                alignment="center"
-                [allowSorting]="false"
-                [allowFiltering]="false"
-                [allowHeaderFiltering]="false"
-              ></dxi-column>
-              <div *dxTemplate="let cell of 'sttTemplate'">
-                {{ pageIndex * pageSize + cell.rowIndex + 1 }}
-              </div>
+              <dxo-toolbar>
+                <dxi-item></dxi-item>
+              </dxo-toolbar>
 
               <dxi-column
                 dataField="id"
@@ -87,35 +89,32 @@
               <dxi-column
                 dataField="device_name"
                 [caption]="'OCS.COMMANDS.COLUMN.DEVICE_NAME' | translate"
-                [width]="180"
               ></dxi-column>
               <dxi-column
                 dataField="command"
                 [caption]="'OCS.COMMANDS.COLUMN.COMMAND' | translate"
-                [width]="180"
               ></dxi-column>
               <!-- Tham số của lệnh, ví dụ launch_app -> tên ứng dụng được mở (msedge.exe) -->
               <dxi-column
                 dataField="params"
                 [caption]="'OCS.COMMANDS.COLUMN.PARAMS' | translate"
               ></dxi-column>
-              <!-- Trạng thái lệnh: COMPLETED xanh, PENDING vàng, còn lại xám -->
+              <!-- Trạng thái lệnh: lookup đã dịch; trạng thái lạ hiển thị nguyên giá trị -->
               <dxi-column
                 dataField="status"
-                [caption]="'OCS.COMMANDS.COLUMN.STATUS' | translate"
+                [caption]="'COMMONS.STATUS' | translate"
                 cellTemplate="statusTemplate"
-                [width]="140"
-                alignment="center"
-              ></dxi-column>
+              >
+                <dxo-lookup
+                  [dataSource]="commandStatusDataSource"
+                  displayExpr="name"
+                  valueExpr="value"
+                ></dxo-lookup>
+              </dxi-column>
               <div *dxTemplate="let cell of 'statusTemplate'">
-                <span
-                  class="badge"
-                  [ngClass]="{
-                    'badge-success': cell.data.status === 'COMPLETED',
-                    'badge-warning': cell.data.status === 'PENDING',
-                    'badge-secondary': cell.data.status !== 'COMPLETED' && cell.data.status !== 'PENDING'
-                  }"
-                >{{ cell.data.status }}</span>
+                <span class="badge" [ngClass]="cell.value | ocsStatusBadgeClass">
+                  {{ cell.displayValue || cell.value }}
+                </span>
               </div>
               <!-- API trả chuỗi "YYYY-MM-DD HH:mm:ss"; DevExtreme parse rồi hiển thị theo format -->
               <dxi-column
@@ -126,6 +125,8 @@
                 sortOrder="desc"
                 [width]="180"
                 [allowHeaderFiltering]="false"
+                [allowFiltering]="false"
+                [allowSorting]="false"
               ></dxi-column>
               <dxi-column
                 dataField="executed_at"
@@ -134,6 +135,8 @@
                 [caption]="'OCS.COMMANDS.COLUMN.EXECUTED_AT' | translate"
                 [width]="180"
                 [allowHeaderFiltering]="false"
+                [allowFiltering]="false"
+                [allowSorting]="false"
               ></dxi-column>
             </dx-data-grid>
           </div>

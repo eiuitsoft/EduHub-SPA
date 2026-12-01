@@ -1,6 +1,6 @@
 <app-breadcrumb
-  title="{{ 'PAGE_TITLE.OCS_DEVICE_DETAIL' | translate }}"
-  home_title="{{ 'COMMONS.HOME' | translate }}"
+  [title]="deviceName || ('PAGE_TITLE.OCS_DEVICE_DETAIL' | translate)"
+  [home_title]="'COMMONS.HOME' | translate"
   home_link="/"
 ></app-breadcrumb>
 <section class="content">
@@ -8,124 +8,118 @@
     <div class="row">
       <div class="col-md-12">
         <div class="card card-eiu-primary card-outline">
-          <!-- Header chỉ hiện khi tìm thấy máy: tên máy bên trái, nút lịch sử lệnh bên phải (cần quyền) -->
-          <div *ngIf="!isNotFound" class="card-header">
-            <div class="d-flex justify-content-between align-items-center">
-              <h3 class="card-title m-0">{{ deviceName }}</h3>
-              <dx-button
-                *ngIf="canViewCommands"
-                type="default"
-                stylingMode="outlined"
-                [text]="'OCS.VIEW_COMMAND_HISTORY' | translate"
-                (onClick)="onViewCommandHistory()"
-              ></dx-button>
-            </div>
-          </div>
-
           <div class="card-body">
             <!-- Không tìm thấy máy (HTTP 404) -->
             <div *ngIf="isNotFound; else deviceContent" class="text-center py-3">
               <app-empty-box [message]="'OCS.NOT_FOUND' | translate"></app-empty-box>
-              <dx-button
-                class="mt-3"
-                type="default"
-                stylingMode="outlined"
-                [text]="'OCS.BACK_TO_LIST' | translate"
-                (onClick)="onBackToList()"
-              ></dx-button>
             </div>
 
             <ng-template #deviceContent>
-              <!-- Tab Phần mềm bị loại khỏi tabItems nếu thiếu ocs.software.read -->
+              <!-- Tab Phần mềm bị loại khỏi tabs nếu thiếu ocs.software.read; render sẵn mọi tab (deferRendering=false) -->
               <dx-tab-panel
-                [items]="tabItems"
-                [animationEnabled]="false"
+                [dataSource]="tabs"
+                [selectedIndex]="0"
+                [deferRendering]="false"
+                class="tabPanel-parent"
                 [swipeEnabled]="false"
-                itemTitleTemplate="tabTitle"
-                itemTemplate="tabContent"
-                (onSelectionChanged)="onTabChanged($event.addedItems[0]?.key)"
+                (onSelectionChanged)="onTabChanged($event.addedItems[0]?.template)"
               >
-                <div *dxTemplate="let tab of 'tabTitle'">{{ tab.titleKey | translate }}</div>
+                <!-- Tab thông tin máy; thông báo đang tải do spinner toàn cục của LoadingInterceptor -->
+                <div *dxTemplate="let tab of 'info'" class="pd05">
+                  <app-ocs-device-info
+                    *ngIf="!isLoading"
+                    [device]="device"
+                  ></app-ocs-device-info>
+                </div>
 
-                <div *dxTemplate="let tab of 'tabContent'">
-                  <div class="pt-3">
-                    <ng-container *ngIf="tab.key === 'info'">
-                      <div *ngIf="isLoading" class="text-muted">{{ 'OCS.DETAIL.LOADING' | translate }}</div>
-                      <app-ocs-device-info
-                        *ngIf="!isLoading"
-                        [device]="device"
-                      ></app-ocs-device-info>
-                    </ng-container>
-
-                    <dx-data-grid
-                      *ngIf="tab.key === 'software' && canReadSoftware"
-                      [dataSource]="software"
-                      keyExpr="name"
-                      [showBorders]="true"
-                      [showRowLines]="true"
-                      [showColumnLines]="true"
-                      [rowAlternationEnabled]="true"
-                      [allowColumnResizing]="true"
-                      [focusedRowEnabled]="true"
-                      [repaintChangesOnly]="true"
-                      [columnAutoWidth]="true"
-                      [errorRowEnabled]="false"
-                      [wordWrapEnabled]="true"
-                      [noDataText]="(isSoftwareLoading ? 'COMMONS.LOADING' : 'MESSAGES.NO_DATA') | translate"
-                    >
-                      <dxo-selection mode="single"></dxo-selection>
-                      <dxo-filter-row [visible]="true"></dxo-filter-row>
-                      <dxo-header-filter [visible]="true"></dxo-header-filter>
-                      <!-- Tìm kiếm phía client trên toàn bộ danh mục đã tải -->
-                      <dxo-search-panel
-                        [visible]="true"
-                        [placeholder]="'OCS.DETAIL.SEARCH_SOFTWARE' | translate"
-                      ></dxo-search-panel>
-                      <dxo-paging [(pageIndex)]="softwarePageIndex" [(pageSize)]="softwarePageSize"></dxo-paging>
-                      <dxo-pager
-                        [showPageSizeSelector]="true"
-                        [allowedPageSizes]="[10, 25, 50]"
-                        [showNavigationButtons]="true"
-                        [showInfo]="true"
-                        [infoText]="'COMMONS.PAGINATION_INFO' | translate"
-                      ></dxo-pager>
-
-                      <dxi-column
-                        caption="#"
-                        cellTemplate="sttTemplate"
-                        [width]="60"
-                        alignment="center"
-                        [allowSorting]="false"
-                        [allowFiltering]="false"
-                        [allowHeaderFiltering]="false"
-                      ></dxi-column>
-                      <div *dxTemplate="let cell of 'sttTemplate'">
-                        {{ softwarePageIndex * softwarePageSize + cell.rowIndex + 1 }}
+                <!-- Tab phần mềm -->
+                <div *dxTemplate="let tab of 'software'" class="pd05">
+                  <div class="row">
+                    <div class="col-md-12">
+                      <div class="d-flex justify-content-end align-items-center">
+                        <app-button-column-chooser
+                          buttonClass="mb-2 mr-2"
+                          [dataGrid]="softwareGrid"
+                        ></app-button-column-chooser>
                       </div>
+                    </div>
+                    <div class="col-md-12 custom-datagrid-header">
+                      <dx-data-grid
+                        #softwareGrid
+                        keyExpr="name"
+                        appGridListEnhancements
+                        class="m-grid-5"
+                        [dataSource]="software"
+                        [showBorders]="true"
+                        [showRowLines]="true"
+                        [showColumnLines]="true"
+                        [rowAlternationEnabled]="true"
+                        [columnAutoWidth]="true"
+                        [errorRowEnabled]="false"
+                        [allowColumnResizing]="true"
+                        [noDataText]="'MESSAGES.NO_DATA' | translate"
+                      >
+                        <dxo-selection mode="single"></dxo-selection>
+                        <dxo-header-filter [visible]="true"></dxo-header-filter>
+                        <dxo-filter-row [visible]="true"></dxo-filter-row>
+                        <dxo-load-panel [enabled]="isSoftwareLoading"></dxo-load-panel>
+                        <dxo-paging [pageSize]="5"></dxo-paging>
+                        <dxo-pager
+                          [showPageSizeSelector]="true"
+                          [allowedPageSizes]="[5, 10, 20]"
+                          [showNavigationButtons]="true"
+                          [showInfo]="true"
+                          [infoText]="'COMMONS.PAGINATION_INFO' | translate"
+                        ></dxo-pager>
 
-                      <dxi-column
-                        dataField="name"
-                        [caption]="'OCS.DETAIL.SOFTWARE.NAME' | translate"
-                      ></dxi-column>
-                      <dxi-column
-                        dataField="publisher"
-                        [caption]="'OCS.DETAIL.SOFTWARE.PUBLISHER' | translate"
-                      ></dxi-column>
-                      <dxi-column
-                        dataField="version"
-                        [caption]="'OCS.DETAIL.SOFTWARE.VERSION' | translate"
-                        [width]="140"
-                      ></dxi-column>
-                      <dxi-column
-                        dataField="category"
-                        [caption]="'OCS.DETAIL.SOFTWARE.CATEGORY' | translate"
-                        [width]="180"
-                      ></dxi-column>
-                    </dx-data-grid>
+                        <dxi-column
+                          dataField="name"
+                          [caption]="'OCS.DETAIL.SOFTWARE.NAME' | translate"
+                        ></dxi-column>
+                        <dxi-column
+                          dataField="publisher"
+                          [caption]="'OCS.DETAIL.SOFTWARE.PUBLISHER' | translate"
+                        ></dxi-column>
+                        <dxi-column
+                          dataField="version"
+                          [caption]="'OCS.DETAIL.SOFTWARE.VERSION' | translate"
+                        ></dxi-column>
+                        <dxi-column
+                          dataField="category"
+                          [caption]="'OCS.DETAIL.SOFTWARE.CATEGORY' | translate"
+                        ></dxi-column>
+                      </dx-data-grid>
+                    </div>
                   </div>
                 </div>
               </dx-tab-panel>
             </ng-template>
+          </div>
+
+          <div class="card-footer">
+            <div class="row">
+              <div class="col-md-2 d-block d-sm-flex justify-content-start">
+                <dx-button
+                  appBackToList="/ocs/devices"
+                  stylingMode="contained"
+                  type="normal"
+                  class="mb-2 w100"
+                  icon="back"
+                  [text]="'BUTTON.BACK' | translate"
+                ></dx-button>
+              </div>
+              <div class="col-md-10 d-block d-sm-flex justify-content-end">
+                <dx-button
+                  *ngIf="!isNotFound && canViewCommands"
+                  class="w100"
+                  icon="clock"
+                  stylingMode="outlined"
+                  type="default"
+                  [text]="'OCS.VIEW_COMMAND_HISTORY' | translate"
+                  (onClick)="onViewCommandHistory()"
+                ></dx-button>
+              </div>
+            </div>
           </div>
         </div>
       </div>

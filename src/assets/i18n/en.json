@@ -115,7 +115,8 @@
     "PROFILE": "Profile",
     "STATUS": "Status",
     "ACTIVE": "Active",
-    "VERSION": "Version"
+    "VERSION": "Version",
+    "SELECT_COLUMNS": "Select columns"
   },
   "MENU": {
     "DASHBOARD": "Dashboard",
@@ -134,11 +135,7 @@
     "SUBTITLE": "Overview of your workspace"
   },
   "OCS": {
-    "TITLE": "OCS Management",
-    "PLACEHOLDER": "Under development.",
-    "REFRESH": "Refresh",
     "NOT_FOUND": "Device not found.",
-    "BACK_TO_LIST": "Back to list",
     "VIEW_COMMAND_HISTORY": "View command history",
     "STATUS": {
       "ONLINE": "Online",
@@ -149,34 +146,24 @@
       "SOFTWARE": "Software"
     },
     "COLUMN": {
-      "NAME": "Device name",
-      "STATUS": "Status",
       "LAST_SEEN": "Last seen",
       "OS": "Operating system",
       "USER": "User",
-      "IP_ADDRESS": "IP address",
-      "DEVICE": "Device",
-      "STATE": "Command state"
+      "IP_ADDRESS": "IP address"
     },
     "COMMANDS": {
-      "FILTER_DEVICE": "Device",
-      "ALL_DEVICES": "All devices",
-      "TOTAL": "Latest {{count}} commands",
       "COLUMN": {
         "ID": "ID",
         "DEVICE_NAME": "Device",
         "COMMAND": "Command",
         "PARAMS": "Parameters",
-        "STATUS": "Status",
         "CREATED_AT": "Created at",
         "EXECUTED_AT": "Executed at"
-      }
+      },
+      "SELECT_DEVICE": "Select device"
     },
     "DETAIL": {
-      "LOADING": "Loading device information...",
       "NO_INFO": "No detailed information is available for this device.",
-      "NAME": "Device name",
-      "STATUS": "Status",
       "LAST_SEEN": "Last seen",
       "IP_ADDRESS": "IP address",
       "MAC_ADDRESS": "MAC address",
@@ -196,8 +183,6 @@
       "DOMAIN": "Domain",
       "LAST_INVENTORY": "Last inventory",
       "AGENT_VERSION": "Agent version",
-      "SEARCH_SOFTWARE": "Search software...",
-      "PAGINATION_INFO": "Page {0} of {1} ({2} software)",
       "SOFTWARE": {
         "NAME": "Software name",
         "PUBLISHER": "Publisher",
@@ -205,12 +190,9 @@
         "CATEGORY": "Category"
       }
     },
-    "LIST": {
-      "TITLE": "Device list",
-      "SEARCH_PLACEHOLDER": "Search by device name",
-      "FILTER_ALL": "All",
-      "LOADING": "Loading device list...",
-      "SUMMARY": "Total: {{total}} · Online: {{online}} · Offline: {{offline}}"
+    "COMMAND_STATUS": {
+      "PENDING": "Pending",
+      "COMPLETED": "Completed"
     }
   }
 }

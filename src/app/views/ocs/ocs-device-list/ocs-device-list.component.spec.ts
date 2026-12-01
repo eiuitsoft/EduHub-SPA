@@ -7,6 +7,7 @@ import { OcsDeviceList } from '@/core/models/ocs/ocs-device-list';
 import { OcsDevice } from '@/core/models/ocs/ocs-device';
 import { OcsService } from '@/core/services/ocs/ocs.service';
 import { CommonPageModule } from '@/views/common-pages/common-page.module';
+import { ShareModule } from '@/core/services/shared/share.module';
 import { DevExtremeShareModule } from '@/core/services/shared/devextreme/devextreme-share.module';
 import { of, throwError } from 'rxjs';
 import { OcsDeviceListComponent } from './ocs-device-list.component';
@@ -54,6 +55,7 @@ describe('OcsDeviceListComponent', () => {
       declarations: [OcsDeviceListComponent],
       imports: [
         DevExtremeShareModule,
+        ShareModule,
         CommonPageModule,
         TranslateModule.forRoot(),
         RouterTestingModule,
@@ -63,7 +65,7 @@ describe('OcsDeviceListComponent', () => {
     });
   });
 
-  it('renders one grid row per device from OcsService and sets header counts', async () => {
+  it('renders one grid row per device from OcsService', async () => {
     const devices = [makeDevice(1, 'PC-LAB1-01', true), makeDevice(2, 'PC-LAB1-02', false)];
     ocsService.getDevices.and.returnValue(of(makeList(devices)));
 
@@ -72,12 +74,15 @@ describe('OcsDeviceListComponent', () => {
     fixture.detectChanges();
 
     expect(ocsService.getDevices).toHaveBeenCalledTimes(1);
-    expect(component.totalCount).toBe(2);
-    expect(component.onlineCount).toBe(1);
-    expect(component.offlineCount).toBe(1);
+    expect(component.devices.length).toBe(2);
 
     const rows = fixture.nativeElement.querySelectorAll('tr.dx-data-row');
     expect(rows.length).toBe(2);
+    // Không còn cột STT "#"
+    const headers = Array.from(
+      fixture.nativeElement.querySelectorAll('td[role="columnheader"]')
+    ).map((h: any) => h.textContent.trim());
+    expect(headers).not.toContain('#');
   });
 
   it('renders name links, status badges and readable last_seen', async () => {
@@ -89,10 +94,17 @@ describe('OcsDeviceListComponent', () => {
     fixture.detectChanges();
 
     const root: HTMLElement = fixture.nativeElement;
+    expect(root.querySelector('.card.card-eiu-primary.card-outline app-button-column-chooser')).not.toBeNull();
     expect(root.querySelector('.card.card-eiu-primary.card-outline app-button-refresh')).not.toBeNull();
+    expect(root.querySelector('dx-data-grid.grid-with-column-chooser')).not.toBeNull();
     expect(root.querySelector('tr.dx-data-row a.text-primary')?.textContent?.trim()).toBe('PC-LAB1-01');
     const badges = Array.from(root.querySelectorAll('tr.dx-data-row span.badge'));
     expect(badges.map((b) => b.classList.contains('badge-success'))).toEqual([true, false]);
+    // Trạng thái hiển thị chữ đã dịch (qua lookup), không phải true/false
+    expect(badges.map((b) => b.textContent?.trim())).toEqual([
+      'OCS.STATUS.ONLINE',
+      'OCS.STATUS.OFFLINE'
+    ]);
     expect(root.textContent).toContain('30/11/2026 08:00:00');
   });
 
@@ -108,7 +120,7 @@ describe('OcsDeviceListComponent', () => {
     fixture.detectChanges();
 
     expect(ocsService.getDevices).toHaveBeenCalledTimes(2);
-    expect(component.totalCount).toBe(2);
+    expect(component.devices.length).toBe(2);
     expect(component.isLoading).toBeFalse();
   });
 
@@ -122,7 +134,6 @@ describe('OcsDeviceListComponent', () => {
     fixture.detectChanges();
 
     expect(component.devices).toEqual([]);
-    expect(component.totalCount).toBe(0);
     expect(component.isLoading).toBeFalse();
     // Grid vẫn tồn tại để người dùng bấm làm mới lại
     expect(fixture.nativeElement.querySelector('dx-data-grid')).not.toBeNull();

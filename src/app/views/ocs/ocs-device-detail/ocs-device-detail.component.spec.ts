@@ -1,6 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router, convertToParamMap } from '@angular/router';
+import { By } from '@angular/platform-browser';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { TranslateModule } from '@ngx-translate/core';
 import { BehaviorSubject, of, throwError } from 'rxjs';
@@ -8,8 +9,10 @@ import { UserToken } from '@/core/models/user/user-token';
 import { OcsDeviceInfo } from '@/core/models/ocs/ocs-device-info';
 import { OcsSoftwareList } from '@/core/models/ocs/ocs-software-list';
 import { OcsService } from '@/core/services/ocs/ocs.service';
+import { ShareModule } from '@/core/services/shared/share.module';
 import { DevExtremeShareModule } from '@/core/services/shared/devextreme/devextreme-share.module';
 import { TokenService } from '@/core/services/token/token.service';
+import { BreadcrumbComponent } from '@/views/common-pages/components/breadcrumb/breadcrumb.component';
 import { CommonPageModule } from '@/views/common-pages/common-page.module';
 import { OcsDeviceInfoComponent } from './ocs-device-info/ocs-device-info.component';
 import { OcsDeviceDetailComponent } from './ocs-device-detail.component';
@@ -95,6 +98,7 @@ describe('OcsDeviceDetailComponent', () => {
       imports: [
         TranslateModule.forRoot(),
         DevExtremeShareModule,
+        ShareModule,
         CommonPageModule,
         NoopAnimationsModule
       ],
@@ -137,13 +141,19 @@ describe('OcsDeviceDetailComponent', () => {
     setup(['ocs.devices.read'], of(MOCK_DEVICE));
 
     const labels: string[] = Array.from(
-      fixture.nativeElement.querySelectorAll('label.title')
+      fixture.nativeElement.querySelectorAll('.card-body label.color-eiu-primary')
     ).map((dt: any) => dt.textContent.trim());
-    const values: string = fixture.nativeElement.textContent;
+    // Giá trị nằm trong dx-text-box chỉ đọc
+    const values: string = Array.from(
+      fixture.nativeElement.querySelectorAll('.card-body input.dx-texteditor-input')
+    )
+      .map((input: any) => input.value)
+      .join('|');
 
     expect(ocsService.getDevice).toHaveBeenCalledWith(DEVICE_NAME);
     expect(values).toContain('10.0.0.5');
     expect(values).toContain('OCS.STATUS.ONLINE');
+    expect(values).toContain('30/11/2026 08:00:00');
     expect(labels).toContain('OCS.DETAIL.IP_ADDRESS');
     // mac_address rỗng và asset_tag null phải bị ẩn
     expect(labels).not.toContain('OCS.DETAIL.MAC_ADDRESS');
@@ -180,10 +190,8 @@ describe('OcsDeviceDetailComponent', () => {
     expect(text).toContain('OCS.NOT_FOUND');
     expect(fixture.componentInstance.isNotFound).toBeTrue();
     expect(fixture.nativeElement.querySelector('app-empty-box')).not.toBeNull();
-    expect(buttonLabels()).toEqual(['OCS.BACK_TO_LIST']);
-
-    fixture.componentInstance.onBackToList();
-    expect(router.navigate).toHaveBeenCalledWith(['/ocs/devices']);
+    // Chỉ còn nút Back ở footer, không có nút lịch sử lệnh khi không tìm thấy máy
+    expect(buttonLabels()).toEqual(['BUTTON.BACK']);
   });
 
   it('does not show the not-found branch for other HTTP errors', () => {
@@ -203,11 +211,12 @@ describe('OcsDeviceDetailComponent', () => {
     expect(buttonLabels()).not.toContain('OCS.VIEW_COMMAND_HISTORY');
   });
 
-  it('shows the command history button with ocs.commands.read inside the card header', () => {
+  it('shows the command history button with ocs.commands.read inside the card footer', () => {
     setup(['ocs.devices.read', 'ocs.commands.read'], of(MOCK_DEVICE));
 
-    expect(fixture.nativeElement.querySelector('.card-header')?.textContent).toContain(DEVICE_NAME);
-    expect(buttonLabels()).toContain('OCS.VIEW_COMMAND_HISTORY');
+    expect(fixture.nativeElement.querySelector('.card-header')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.card-footer')?.textContent).toContain('OCS.VIEW_COMMAND_HISTORY');
+    expect(buttonLabels()).toEqual(['BUTTON.BACK', 'OCS.VIEW_COMMAND_HISTORY']);
   });
 
   it('wraps the screen in the EIU card layout with a breadcrumb', () => {
@@ -215,6 +224,13 @@ describe('OcsDeviceDetailComponent', () => {
 
     expect(fixture.nativeElement.querySelector('app-breadcrumb')).not.toBeNull();
     expect(fixture.nativeElement.querySelector('.card.card-eiu-primary.card-outline .dx-tabpanel')).not.toBeNull();
+  });
+
+  it('uses the device name as the breadcrumb title', () => {
+    setup(['ocs.devices.read'], of(MOCK_DEVICE));
+
+    const breadcrumb = fixture.debugElement.query(By.directive(BreadcrumbComponent));
+    expect((breadcrumb.componentInstance as BreadcrumbComponent).title).toBe(DEVICE_NAME);
   });
 
   it('navigates to command history filtered by device', () => {

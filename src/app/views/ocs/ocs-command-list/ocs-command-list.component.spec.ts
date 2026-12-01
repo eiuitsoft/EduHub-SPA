@@ -7,6 +7,7 @@ import { OcsCommandList } from '@/core/models/ocs/ocs-command-list';
 import { OcsDeviceList } from '@/core/models/ocs/ocs-device-list';
 import { OcsService } from '@/core/services/ocs/ocs.service';
 import { CommonPageModule } from '@/views/common-pages/common-page.module';
+import { ShareModule } from '@/core/services/shared/share.module';
 import { DevExtremeShareModule } from '@/core/services/shared/devextreme/devextreme-share.module';
 import { OcsCommandListComponent } from './ocs-command-list.component';
 
@@ -28,7 +29,7 @@ describe('OcsCommandListComponent', () => {
     queryParams$ = new BehaviorSubject<ParamMap>(convertToParamMap({}));
 
     await TestBed.configureTestingModule({
-      imports: [DevExtremeShareModule, CommonPageModule, TranslateModule.forRoot()],
+      imports: [DevExtremeShareModule, ShareModule, CommonPageModule, TranslateModule.forRoot()],
       declarations: [OcsCommandListComponent],
       providers: [
         { provide: OcsService, useValue: ocs },
@@ -53,13 +54,12 @@ describe('OcsCommandListComponent', () => {
     return fixture.nativeElement.querySelectorAll('tr.dx-data-row').length;
   }
 
-  it('renders command rows and the total returned by the API', async () => {
+  it('renders command rows returned by the API', async () => {
     createComponent();
     await fixture.whenStable();
     fixture.detectChanges();
 
     expect(component.commands.length).toBe(2);
-    expect(component.total).toBe(2);
     expect(renderedRowCount()).toBe(2);
   });
 
@@ -70,7 +70,8 @@ describe('OcsCommandListComponent', () => {
 
     const badge = fixture.nativeElement.querySelector('tr.dx-data-row span.badge');
     expect(badge.classList).toContain('badge-success');
-    expect(badge.textContent.trim()).toBe('COMPLETED');
+    // Trạng thái hiển thị chữ đã dịch (qua lookup)
+    expect(badge.textContent.trim()).toBe('OCS.COMMAND_STATUS.COMPLETED');
     expect(fixture.nativeElement.textContent).toContain('30/11/2026 08:00:00');
   });
 
@@ -80,6 +81,8 @@ describe('OcsCommandListComponent', () => {
     const root: HTMLElement = fixture.nativeElement;
     expect(root.querySelector('app-breadcrumb')).not.toBeNull();
     expect(root.querySelector('.card.card-eiu-primary.card-outline app-button-refresh')).not.toBeNull();
+    expect(root.querySelector('.card-header dx-select-box')).not.toBeNull();
+    expect(root.querySelector('.card-header app-button-column-chooser')).not.toBeNull();
 
     // Bấm làm mới tải lại lệnh theo bộ lọc hiện tại
     ocs.getCommands.calls.reset();
@@ -94,6 +97,24 @@ describe('OcsCommandListComponent', () => {
 
     expect(component.selectedDevice).toBe('PC-LAB1-05');
     expect(ocs.getCommands).toHaveBeenCalledWith('PC-LAB1-05');
+  });
+
+  it('clearing the device filter removes ?device= and loads all devices', () => {
+    queryParams$.next(convertToParamMap({ device: 'PC-LAB1-05' }));
+    createComponent();
+    ocs.getCommands.calls.reset();
+
+    component.onDeviceFilterChange(null);
+
+    expect(router.navigate).toHaveBeenCalledWith(
+      [],
+      jasmine.objectContaining({ queryParams: { device: null }, replaceUrl: true })
+    );
+
+    queryParams$.next(convertToParamMap({}));
+
+    expect(component.selectedDevice).toBeNull();
+    expect(ocs.getCommands).toHaveBeenCalledWith(undefined);
   });
 
   it('changing the filter replaces the URL and reloads the chosen device', () => {
@@ -125,7 +146,6 @@ describe('OcsCommandListComponent', () => {
 
     // Lỗi đã được bắt: danh sách rỗng, không còn trạng thái loading
     expect(component.commands).toEqual([]);
-    expect(component.total).toBe(0);
     expect(component.isLoading).toBeFalse();
 
     // Người dùng vẫn đổi bộ lọc và tải lại được

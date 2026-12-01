@@ -1,5 +1,5 @@
 <app-breadcrumb
-  title="{{ 'OCS.LIST.TITLE' | translate }}"
+  title="{{ 'MENU.OCS_DEVICES' | translate }}"
   home_title="{{ 'COMMONS.HOME' | translate }}"
   home_link="/"
 ></app-breadcrumb>
@@ -10,6 +10,11 @@
         <div class="card card-eiu-primary card-outline">
           <div class="card-header">
             <div class="d-flex justify-content-end align-items-center">
+              <app-button-column-chooser
+                buttonClass="mr-2"
+                [dataGrid]="dataGrid"
+              ></app-button-column-chooser>
+
               <app-button-refresh
                 buttonClass="mr-2"
                 (refresh)="onRefresh()"
@@ -17,14 +22,13 @@
             </div>
           </div>
           <div class="card-body pt-0">
-            <!-- Số liệu lấy từ phản hồi API (tổng / trực tuyến / ngoại tuyến) -->
-            <div class="text-muted small my-2">
-              {{ 'OCS.LIST.SUMMARY' | translate: { total: totalCount, online: onlineCount, offline: offlineCount } }}
-            </div>
-
-            <!-- Tìm theo tên và lọc trạng thái dùng filter row / header filter của DataGrid -->
+            <!-- Tìm theo tên và lọc trạng thái dùng filter row / header filter của DataGrid (client-side) -->
             <dx-data-grid
+              #dataGrid
               keyExpr="id"
+              appGridListEnhancements
+              [preserveToolbar]="true"
+              columnResizingMode="widget"
               [dataSource]="devices"
               [showBorders]="true"
               [showRowLines]="true"
@@ -36,57 +40,51 @@
               [columnAutoWidth]="true"
               [errorRowEnabled]="false"
               [wordWrapEnabled]="true"
-              [noDataText]="(isLoading ? 'OCS.LIST.LOADING' : 'MESSAGES.NO_DATA') | translate"
+              [noDataText]="'MESSAGES.NO_DATA' | translate"
             >
               <dxo-selection mode="single"></dxo-selection>
-              <dxo-filter-row [visible]="true"></dxo-filter-row>
               <dxo-header-filter [visible]="true"></dxo-header-filter>
-              <!-- Phân trang phía client; pageIndex/pageSize dùng để tính STT đúng khi chuyển trang -->
-              <dxo-paging [(pageIndex)]="pageIndex" [(pageSize)]="pageSize"></dxo-paging>
+              <dxo-filter-row [visible]="true"></dxo-filter-row>
+              <dxo-load-panel [enabled]="isLoading"></dxo-load-panel>
+              <dxo-paging [pageSize]="10"></dxo-paging>
               <dxo-pager
                 [showPageSizeSelector]="true"
-                [allowedPageSizes]="[10, 25, 50, 100]"
+                [allowedPageSizes]="[5, 10, 50, 100]"
                 [showNavigationButtons]="true"
                 [showInfo]="true"
                 [infoText]="'COMMONS.PAGINATION_INFO' | translate"
               ></dxo-pager>
 
-              <dxi-column
-                caption="#"
-                cellTemplate="sttTemplate"
-                [width]="60"
-                alignment="center"
-                [allowSorting]="false"
-                [allowFiltering]="false"
-                [allowHeaderFiltering]="false"
-              ></dxi-column>
-              <div *dxTemplate="let cell of 'sttTemplate'">
-                {{ pageIndex * pageSize + cell.rowIndex + 1 }}
-              </div>
+              <dxo-toolbar>
+                <dxi-item></dxi-item>
+              </dxo-toolbar>
 
               <!-- Tên máy là liên kết tới chi tiết; routerLink tự mã hóa tên (ví dụ "/" thành %2F) -->
               <dxi-column
                 dataField="name"
-                [caption]="'OCS.COLUMN.NAME' | translate"
+                [caption]="'COMMONS.NAME' | translate"
                 cellTemplate="nameTemplate"
-                [minWidth]="160"
               ></dxi-column>
               <div *dxTemplate="let cell of 'nameTemplate'">
                 <a class="text-primary" [routerLink]="['/ocs/devices', cell.data.name]">{{ cell.data.name }}</a>
               </div>
 
-              <!-- Trạng thái: sắp xếp và lọc theo is_online, hiển thị badge đã dịch -->
+              <!-- Trạng thái: lookup đã dịch để dropdown lọc hiển thị chữ thay vì true/false -->
               <dxi-column
                 dataField="is_online"
                 dataType="boolean"
-                [caption]="'OCS.COLUMN.STATUS' | translate"
+                [caption]="'COMMONS.STATUS' | translate"
                 cellTemplate="statusTemplate"
-                [width]="140"
-                alignment="center"
-              ></dxi-column>
+              >
+                <dxo-lookup
+                  [dataSource]="deviceStatusDataSource"
+                  displayExpr="name"
+                  valueExpr="value"
+                ></dxo-lookup>
+              </dxi-column>
               <div *dxTemplate="let cell of 'statusTemplate'">
-                <span class="badge" [ngClass]="cell.data.is_online ? 'badge-success' : 'badge-secondary'">
-                  {{ (cell.data.is_online ? 'OCS.STATUS.ONLINE' : 'OCS.STATUS.OFFLINE') | translate }}
+                <span class="badge" [ngClass]="cell.value | ocsStatusBadgeClass">
+                  {{ cell.displayValue }}
                 </span>
               </div>
 
@@ -98,10 +96,12 @@
                 [caption]="'OCS.COLUMN.LAST_SEEN' | translate"
                 [width]="180"
                 [allowHeaderFiltering]="false"
+                [allowFiltering]="false"
+                [allowSorting]="false"
               ></dxi-column>
-              <dxi-column dataField="os.name" [caption]="'OCS.COLUMN.OS' | translate" [width]="180"></dxi-column>
-              <dxi-column dataField="user.user_id" [caption]="'OCS.COLUMN.USER' | translate" [width]="160"></dxi-column>
-              <dxi-column dataField="ip_address" [caption]="'OCS.COLUMN.IP_ADDRESS' | translate" [width]="140"></dxi-column>
+              <dxi-column dataField="os.name" [caption]="'OCS.COLUMN.OS' | translate"></dxi-column>
+              <dxi-column dataField="user.user_id" [caption]="'OCS.COLUMN.USER' | translate"></dxi-column>
+              <dxi-column dataField="ip_address" [caption]="'OCS.COLUMN.IP_ADDRESS' | translate"></dxi-column>
             </dx-data-grid>
           </div>
         </div>

@@ -1,10 +1,13 @@
-<!-- Mỗi trường là một ô: label.title (style toàn cục) phía trên, giá trị phía dưới -->
-<div *ngIf="rows.length; else noInfo" class="row">
-  <div *ngFor="let row of rows" class="col-12 col-md-6 col-lg-4 mb-3">
-    <label class="title d-block mb-1">{{ row.labelKey | translate }}</label>
-    <div>
-      {{ row.isTranslationKey ? (row.value | translate) : row.value }}
-    </div>
+<!-- Mỗi trường là một ô chỉ đọc: nhãn phía trên, dx-text-box phía dưới (cùng kiểu form chi tiết của FormFlow) -->
+<div *ngIf="rows.length; else noInfo" class="row form-group mt-2">
+  <div *ngFor="let row of rows" class="col-md-6 mt-2">
+    <label class="color-eiu-primary">{{ row.labelKey | translate }}</label>
+    <dx-text-box
+      stylingMode="outlined"
+      [value]="row.isTranslationKey ? (row.value | translate) : row.value"
+      [readOnly]="true"
+      [disabled]="true"
+    ></dx-text-box>
   </div>
 </div>
 

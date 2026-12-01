@@ -14,6 +14,7 @@ import { AccessDeniedComponent } from './components/access-denied/access-denied.
 import { BreadcrumbComponent } from './components/breadcrumb/breadcrumb.component';
 import { ButtonAddComponent } from './components/button-add/button-add.component';
 import { ButtonCancelComponent } from './components/button-cancel/button-cancel.component';
+import { ButtonColumnChooserComponent } from './components/button-column-chooser/button-column-chooser.component';
 import { ButtonDeleteComponent } from './components/button-delete/button-delete.component';
 import { ButtonRefreshComponent } from './components/button-refresh/button-refresh.component';
 import { ButtonSaveComponent } from './components/button-save/button-save.component';
@@ -25,6 +26,7 @@ const COMMON_COMPONENTS = [
   BreadcrumbComponent,
   ButtonAddComponent,
   ButtonCancelComponent,
+  ButtonColumnChooserComponent,
   ButtonDeleteComponent,
   ButtonRefreshComponent,
   ButtonSaveComponent,

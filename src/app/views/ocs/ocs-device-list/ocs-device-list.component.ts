@@ -1,6 +1,11 @@
 import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
+import {
+  OcsDeviceStatusList,
+  OcsStatusItem
+} from '@/core/constants/ocs-status.const';
 import { OcsDevice } from '@/core/models/ocs/ocs-device';
 import { OcsService } from '@/core/services/ocs/ocs.service';
 
@@ -15,23 +20,23 @@ import { OcsService } from '@/core/services/ocs/ocs.service';
 })
 export class OcsDeviceListComponent implements OnInit, OnDestroy {
   private readonly _ocsService = inject(OcsService);
+  private readonly _translateService = inject(TranslateService);
 
   // Hủy mọi subscription khi rời màn hình (EIU-FE-COMP-02)
   private readonly _destroy$ = new Subject<void>();
 
   devices: OcsDevice[] = [];
-
-  // Số liệu lấy từ phản hồi API, không tự đếm lại từ danh sách đã lọc
-  totalCount = 0;
-  onlineCount = 0;
-  offlineCount = 0;
-
   isLoading = false;
-  // Phân trang client: dùng để tính STT đúng khi chuyển trang
-  pageIndex = 0;
-  pageSize = 25;
+
+  /** Nguồn lookup cho cột trạng thái, tên đã dịch để bộ lọc hiển thị chữ thay vì true/false. */
+  deviceStatusDataSource: OcsStatusItem[] = [...OcsDeviceStatusList];
 
   ngOnInit(): void {
+    this._translateDeviceStatuses();
+    // Đổi ngôn ngữ thì dịch lại nguồn lookup
+    this._translateService.onLangChange
+      .pipe(takeUntil(this._destroy$))
+      .subscribe(() => this._translateDeviceStatuses());
     this._loadDevices();
   }
 
@@ -44,6 +49,13 @@ export class OcsDeviceListComponent implements OnInit, OnDestroy {
     this._loadDevices();
   }
 
+  private _translateDeviceStatuses(): void {
+    this.deviceStatusDataSource = OcsDeviceStatusList.map((item) => ({
+      ...item,
+      name: this._translateService.instant(item.name)
+    }));
+  }
+
   /** Tải toàn bộ máy một lần. Lỗi đã do ApiInterceptor báo toast; ở đây chỉ đưa grid về trạng thái rỗng. */
   private _loadDevices(): void {
     this.isLoading = true;
@@ -53,17 +65,11 @@ export class OcsDeviceListComponent implements OnInit, OnDestroy {
       .subscribe({
         next: (result) => {
           this.devices = result.devices ?? [];
-          this.totalCount = result.total ?? 0;
-          this.onlineCount = result.online_count ?? 0;
-          this.offlineCount = result.offline_count ?? 0;
           this.isLoading = false;
         },
         error: () => {
           // Giữ grid dùng được (rỗng) thay vì để dữ liệu cũ gây hiểu nhầm
           this.devices = [];
-          this.totalCount = 0;
-          this.onlineCount = 0;
-          this.offlineCount = 0;
           this.isLoading = false;
         }
       });

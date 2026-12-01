@@ -1,6 +1,7 @@
 import { HttpErrorResponse, HttpStatusCode } from '@angular/common/http';
 import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
 import { EMPTY, Subject } from 'rxjs';
 import {
   catchError,
@@ -17,13 +18,14 @@ import { OcsService } from '@/core/services/ocs/ocs.service';
 import { TokenService } from '@/core/services/token/token.service';
 import { hasPermission } from '@/core/utils/user-role.util';
 
-/** Hai tab của màn hình chi tiết máy. */
+/** Hai tab của màn hình chi tiết máy; trùng tên template dxTemplate trong html. */
 type OcsDeviceDetailTab = 'info' | 'software';
 
-/** Một tab của dx-tab-panel: key định danh tab, titleKey là khóa i18n của tiêu đề. */
+/** Một tab của dx-tab-panel: template là tên dxTemplate, titleKey là khóa i18n, title là chữ đã dịch. */
 interface OcsDeviceDetailTabItem {
-  key: OcsDeviceDetailTab;
   titleKey: string;
+  title: string;
+  template: OcsDeviceDetailTab;
 }
 
 /**
@@ -39,29 +41,26 @@ export class OcsDeviceDetailComponent implements OnInit, OnDestroy {
   private readonly _router = inject(Router);
   private readonly _ocsService = inject(OcsService);
   private readonly _tokenService = inject(TokenService);
+  private readonly _translateService = inject(TranslateService);
 
   // Quản lý hủy subscription khi rời màn hình (EIU-FE-COMP-02)
   private readonly _destroy$ = new Subject<void>();
 
-  /** Tên máy hiện tại, lấy từ route :name. */
+  /** Tên máy hiện tại, lấy từ route :name; cũng là tiêu đề breadcrumb. */
   deviceName = '';
   device: OcsDeviceInfo | null = null;
   isLoading = false;
   /** true khi API trả 404: hiển thị thông báo không tìm thấy thay cho nội dung. */
   isNotFound = false;
-  activeTab: OcsDeviceDetailTab = 'info';
 
   // Quyền được tính một lần lúc khởi tạo để template chỉ đọc field
   canReadSoftware = false;
   canViewCommands = false;
 
-  /** Danh sách tab; tab Phần mềm chỉ có khi user có quyền ocs.software.read. */
-  tabItems: OcsDeviceDetailTabItem[] = [];
+  /** Giữ nguyên reference mảng tabs — đổi reference sẽ khiến dx-tab-panel tạo lại tab con. */
+  readonly tabs: OcsDeviceDetailTabItem[] = [];
 
   software: OcsSoftwareItem[] = [];
-  // Phân trang client của grid phần mềm: dùng để tính STT
-  softwarePageIndex = 0;
-  softwarePageSize = 10;
   isSoftwareLoading = false;
   private _isSoftwareLoaded = false;
 
@@ -69,12 +68,20 @@ export class OcsDeviceDetailComponent implements OnInit, OnDestroy {
     const user = this._tokenService.userToken;
     this.canReadSoftware = hasPermission(user, OcsPermissionConst.SOFTWARE_READ);
     this.canViewCommands = hasPermission(user, OcsPermissionConst.COMMANDS_READ);
-    this.tabItems = [
-      { key: 'info', titleKey: 'OCS.TAB.INFO' },
-      ...(this.canReadSoftware
-        ? [{ key: 'software', titleKey: 'OCS.TAB.SOFTWARE' } as OcsDeviceDetailTabItem]
-        : [])
-    ];
+
+    // Tab Phần mềm chỉ có khi user có quyền ocs.software.read
+    this.tabs.push({ titleKey: 'OCS.TAB.INFO', title: '', template: 'info' });
+    if (this.canReadSoftware) {
+      this.tabs.push({
+        titleKey: 'OCS.TAB.SOFTWARE',
+        title: '',
+        template: 'software'
+      });
+    }
+    this._translateTabs();
+    this._translateService.onLangChange
+      .pipe(takeUntil(this._destroy$))
+      .subscribe(() => this._translateTabs());
 
     // Mỗi lần :name đổi (chuyển sang máy khác) sẽ tải lại thông tin máy
     this._route.paramMap
@@ -95,7 +102,6 @@ export class OcsDeviceDetailComponent implements OnInit, OnDestroy {
 
   /** Đổi tab; tab Phần mềm chỉ gọi API ở lần mở đầu tiên. */
   onSelectTab(tab: OcsDeviceDetailTab): void {
-    this.activeTab = tab;
     if (tab === 'software') {
       this._loadSoftwareOnce();
     }
@@ -115,8 +121,10 @@ export class OcsDeviceDetailComponent implements OnInit, OnDestroy {
     });
   }
 
-  onBackToList(): void {
-    this._router.navigate(['/ocs/devices']);
+  private _translateTabs(): void {
+    this.tabs.forEach((tab) => {
+      tab.title = this._translateService.instant(tab.titleKey) || tab.titleKey;
+    });
   }
 
   /** Xóa trạng thái của máy cũ trước khi tải máy mới. */
@@ -124,9 +132,7 @@ export class OcsDeviceDetailComponent implements OnInit, OnDestroy {
     this.deviceName = name;
     this.device = null;
     this.isNotFound = false;
-    this.activeTab = 'info';
     this.software = [];
-    this.softwarePageIndex = 0;
     this.isSoftwareLoading = false;
     this._isSoftwareLoaded = false;
   }
