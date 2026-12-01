@@ -6,7 +6,7 @@ import { OcsDeviceInfo, OcsScalar } from '@/core/models/ocs/ocs-device-info';
 const OCS_API_DATE_FORMAT = 'yyyy-MM-dd HH:mm:ss';
 const OCS_DISPLAY_DATE_FORMAT = 'dd/MM/yyyy HH:mm:ss';
 /** Số dòng mỗi trang của bảng nhúng có thể dài (danh sách card mạng ~20 dòng). */
-const OCS_TABLE_PAGE_SIZE = 10;
+const OCS_TABLE_PAGE_SIZE = 5; // giống bảng nhúng FormFlow (5 dòng/trang) để trang chi tiết gọn
 const YES_KEY = 'COMMONS.YES';
 const NO_KEY = 'COMMONS.NO';
 const D = 'OCS.DETAIL.';

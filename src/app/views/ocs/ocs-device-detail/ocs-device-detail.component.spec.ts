@@ -120,13 +120,13 @@ describe('OcsDeviceDetailComponent', () => {
     setup(['ocs.devices.read'], of(MOCK_DEVICE));
 
     const labels: string[] = Array.from(
-      fixture.nativeElement.querySelectorAll('.card-body label.color-eiu-primary')
+      fixture.nativeElement.querySelectorAll('.card-body .ocs-field-label')
     ).map((dt: any) => dt.textContent.trim());
-    // Giá trị nằm trong dx-text-box chỉ đọc
+    // Giá trị hiển thị dạng chữ (không còn ô input)
     const values: string = Array.from(
-      fixture.nativeElement.querySelectorAll('.card-body input.dx-texteditor-input')
+      fixture.nativeElement.querySelectorAll('.card-body .text-break')
     )
-      .map((input: any) => input.value)
+      .map((node: any) => node.textContent.trim())
       .join('|');
 
     expect(ocsService.getDevice).toHaveBeenCalledWith(DEVICE_NAME);

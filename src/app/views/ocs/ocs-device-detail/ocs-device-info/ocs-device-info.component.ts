@@ -14,6 +14,7 @@ import { OcsInfoSection, buildOcsInfoSections } from './ocs-device-info.mapper';
 @Component({
   selector: 'app-ocs-device-info',
   templateUrl: './ocs-device-info.component.html',
+  styleUrls: ['./ocs-device-info.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class OcsDeviceInfoComponent implements OnChanges {

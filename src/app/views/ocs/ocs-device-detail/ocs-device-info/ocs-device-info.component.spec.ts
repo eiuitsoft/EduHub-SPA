@@ -37,10 +37,10 @@ describe('OcsDeviceInfoComponent', () => {
     expect(headings[0]).toBe('OCS.DETAIL.SECTION.DEVICE');
   });
 
-  it('shows the product key inside a read-only text box', () => {
+  it('shows the product key as plain text', () => {
     const el = render(makeOcsDeviceInfo());
-    const values = Array.from(el.querySelectorAll('input.dx-texteditor-input')).map(
-      (i) => (i as HTMLInputElement).value
+    const values = Array.from(el.querySelectorAll('.text-break')).map((node) =>
+      (node.textContent ?? '').trim()
     );
     expect(values).toContain('FAKE-KEY-0000-1111');
   });

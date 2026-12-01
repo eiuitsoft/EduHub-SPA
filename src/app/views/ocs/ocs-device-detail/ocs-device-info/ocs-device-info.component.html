@@ -1,74 +1,89 @@
-<!-- Mỗi nhóm: tiêu đề + các ô chỉ đọc (cùng kiểu form chi tiết FormFlow) + các bảng nhúng -->
+<!--
+  Mỗi nhóm hiển thị trong một card tách biệt với lưới 3 cột thoáng, chữ rõ ràng,
+  kèm các bảng nhúng cho dữ liệu dạng danh sách.
+-->
 <ng-container *ngIf="sections.length; else noInfo">
-  <div *ngFor="let section of sections" class="mb-4">
-    <h5 class="color-eiu-primary font-weight-bold border-bottom pb-2">
-      {{ section.titleKey | translate }}
-    </h5>
+  <div class="ocs-info-sections">
+    <section *ngFor="let section of sections" class="ocs-section-card">
+      <h5 class="ocs-section-title">
+        {{ section.titleKey | translate }}
+      </h5>
 
-    <div *ngIf="section.fields.length" class="row form-group mt-2">
-      <div *ngFor="let field of section.fields" class="col-md-6 mt-2">
-        <label class="color-eiu-primary">{{ field.labelKey | translate }}</label>
-        <ng-container [ngSwitch]="field.kind">
-          <div *ngSwitchCase="'badge'">
-            <span class="badge" [ngClass]="field.badgeValue | ocsStatusBadgeClass">
+      <div *ngIf="section.fields.length" class="ocs-fields-grid">
+        <div *ngFor="let field of section.fields" class="ocs-field-item">
+          <div class="ocs-field-label">
+            {{ field.labelKey | translate }}
+          </div>
+          <ng-container [ngSwitch]="field.kind">
+            <span
+              *ngSwitchCase="'badge'"
+              class="badge"
+              [ngClass]="field.badgeValue | ocsStatusBadgeClass"
+            >
               {{ field.value | translate }}
             </span>
-          </div>
-          <div *ngSwitchCase="'link'">
-            <a [href]="field.value" target="_blank" rel="noopener noreferrer">
+            <a
+              *ngSwitchCase="'link'"
+              class="ocs-field-link"
+              [href]="field.value"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <i class="fas fa-external-link-alt mr-1"></i>{{ 'OCS.DETAIL.LINK_OPEN' | translate }}
             </a>
-          </div>
-          <dx-text-box
-            *ngSwitchDefault
-            stylingMode="outlined"
-            [value]="field.isTranslationKey ? (field.value | translate) : field.value"
-            [readOnly]="true"
-            [disabled]="true"
-          ></dx-text-box>
-        </ng-container>
+            <div *ngSwitchDefault class="ocs-field-value text-break">
+              {{ field.isTranslationKey ? (field.value | translate) : field.value }}
+            </div>
+          </ng-container>
+        </div>
       </div>
-    </div>
 
-    <div *ngFor="let table of section.tables" class="mt-2">
-      <h6 *ngIf="table.subtitleKey" class="text-muted">{{ table.subtitleKey | translate }}</h6>
-      <div class="custom-datagrid-header">
-        <dx-data-grid
-          class="m-grid-5"
-          [dataSource]="table.rows"
-          [showBorders]="true"
-          [showRowLines]="true"
-          [showColumnLines]="true"
-          [rowAlternationEnabled]="true"
-          [columnAutoWidth]="true"
-          [errorRowEnabled]="false"
-          [wordWrapEnabled]="true"
-          [noDataText]="'MESSAGES.NO_DATA' | translate"
-        >
-          <dxo-paging [enabled]="table.pageable" [pageSize]="table.pageSize"></dxo-paging>
-          <dxo-pager
-            [visible]="table.pageable"
-            [showNavigationButtons]="true"
-            [showInfo]="true"
-            [infoText]="'COMMONS.PAGINATION_INFO' | translate"
-          ></dxo-pager>
+      <div
+        *ngFor="let table of section.tables"
+        class="ocs-table-block"
+        [class.ocs-table-block--with-fields]="section.fields.length > 0"
+      >
+        <h6 *ngIf="table.subtitleKey" class="ocs-table-subtitle">
+          {{ table.subtitleKey | translate }}
+        </h6>
+        <div class="custom-datagrid-header">
+          <dx-data-grid
+            class="m-grid-5"
+            [dataSource]="table.rows"
+            [showBorders]="true"
+            [showRowLines]="true"
+            [showColumnLines]="true"
+            [rowAlternationEnabled]="true"
+            [columnAutoWidth]="true"
+            [errorRowEnabled]="false"
+            [wordWrapEnabled]="true"
+            [noDataText]="'MESSAGES.NO_DATA' | translate"
+          >
+            <dxo-paging [enabled]="table.pageable" [pageSize]="table.pageSize"></dxo-paging>
+            <dxo-pager
+              [visible]="table.pageable"
+              [showNavigationButtons]="true"
+              [showInfo]="true"
+              [infoText]="'COMMONS.PAGINATION_INFO' | translate"
+            ></dxo-pager>
 
-          <dxi-column
-            *ngFor="let column of table.columns"
-            [dataField]="column.field"
-            [caption]="column.captionKey | translate"
-            [cellTemplate]="column.isStatus ? 'statusTemplate' : undefined"
-          ></dxi-column>
+            <dxi-column
+              *ngFor="let column of table.columns"
+              [dataField]="column.field"
+              [caption]="column.captionKey | translate"
+              [cellTemplate]="column.isStatus ? 'statusTemplate' : undefined"
+            ></dxi-column>
 
-          <!-- Trạng thái lệnh: badge giống màn hình lịch sử lệnh; trạng thái lạ hiện nguyên chữ OCS -->
-          <div *dxTemplate="let cell of 'statusTemplate'">
-            <span class="badge" [ngClass]="cell.data.status | ocsStatusBadgeClass">
-              {{ cell.data.statusIsKey ? (cell.data.statusText | translate) : cell.data.statusText }}
-            </span>
-          </div>
-        </dx-data-grid>
+            <!-- Trạng thái lệnh: badge giống màn hình lịch sử lệnh; trạng thái lạ hiện nguyên chữ OCS -->
+            <div *dxTemplate="let cell of 'statusTemplate'">
+              <span class="badge" [ngClass]="cell.data.status | ocsStatusBadgeClass">
+                {{ cell.data.statusIsKey ? (cell.data.statusText | translate) : cell.data.statusText }}
+              </span>
+            </div>
+          </dx-data-grid>
+        </div>
       </div>
-    </div>
+    </section>
   </div>
 </ng-container>
 

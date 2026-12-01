@@ -1,0 +1,105 @@
+// Style riêng cho tab Thông tin thiết bị OCS (Component-Scoped)
+
+.ocs-info-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ocs-section-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 18px 22px;
+}
+
+.ocs-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-eiu-primary);
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e8edf3;
+
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 16px;
+    border-radius: 2px;
+    background-color: var(--color-eiu-main);
+    flex-shrink: 0;
+  }
+}
+
+.ocs-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 28px;
+  row-gap: 18px;
+}
+
+.ocs-field-item {
+  min-width: 0;
+}
+
+.ocs-field-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #52657a;
+  line-height: 1.35;
+  margin-bottom: 5px;
+}
+
+.ocs-field-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1f2937;
+  line-height: 1.5;
+}
+
+.ocs-field-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.ocs-table-block {
+  margin-top: 16px;
+
+  &--with-fields {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px dashed #e2e8f0;
+  }
+}
+
+.ocs-table-subtitle {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-eiu-primary);
+  margin: 0 0 10px;
+}
+
+@media (max-width: 991.98px) {
+  .ocs-fields-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+    row-gap: 16px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .ocs-section-card {
+    padding: 14px 16px;
+  }
+
+  .ocs-fields-grid {
+    grid-template-columns: 1fr;
+    row-gap: 14px;
+  }
+}
